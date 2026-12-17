@@ -1,475 +1,696 @@
 {
   "needs_initial_sync": false,
-  "updated_at": "2026-12-17T01:08:55.191717+00:00",
-  "source_label": "Auto-actualizado · ORCID",
-  "orcid": "0000-0001-9754-1177",
+  "updated_at": "2026-12-17T03:14:21.013872+00:00",
+  "source_label": "Auto-actualizado · Google Scholar",
+  "scholar_author_id": "F5uwipkAAAAJ",
   "author_summary": {
-    "works_count": 25,
-    "cited_by_count": 0,
-    "h_index": null,
-    "i10_index": null
+    "works_count": 34,
+    "cited_by_count": 287
   },
   "publications": [
     {
-      "title": "Del mito de la \"Generación Dorada\" a la crisis actual:",
+      "title": "Dr. Google vs. Dr. ChatGPT in Online Health Self-Consultation: A Scoping Review of Accuracy, Bias, and Actionability (2023–2025)",
       "year": 2026,
-      "venue": "Intersecciones en Comunicación",
+      "venue": "Informatics 13 (3), 41, 2026",
       "authors": [
-        "Juan Ignacio Martín Neira"
+        "M Trillo-Domínguez",
+        "JI Martin-Neira",
+        "MD Olvera-Lobo"
       ],
-      "citations": 0,
+      "citations": 5,
       "type": "Artículo",
-      "indexation": "ORCID",
+      "indexation": "Google Scholar",
       "quartile": "",
-      "url": "https://doi.org/10.51385/mkqxat38",
+      "url": "https://scholar.google.com/citations?view_op=view_citation&hl=es&user=F5uwipkAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=F5uwipkAAAAJ:j3f4tGmQtD8C",
       "keywords": [],
       "lines": [
         "Comunicación Científica"
       ],
-      "source": "ORCID"
+      "source": "Google Scholar"
+    },
+    {
+      "title": "Dinámicas algorítmicas y resistencia juvenil ante el racismo en redes sociales: posibilidades de acción y experiencias en Instagram, X, TikTok y YouTube",
+      "year": 2026,
+      "venue": "Revista ICONO 14. Revista científica de Comunicación y Tecnologías emergentes, 2026",
+      "authors": [
+        "M Trillo Domínguez",
+        "MD Olvera Lobo",
+        "JI Martin Neira"
+      ],
+      "citations": 1,
+      "type": "Artículo",
+      "indexation": "Google Scholar",
+      "quartile": "",
+      "url": "https://scholar.google.com/citations?view_op=view_citation&hl=es&user=F5uwipkAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=F5uwipkAAAAJ:4JMBOYKVnBMC",
+      "keywords": [],
+      "lines": [
+        "Ecosistemas Digitales"
+      ],
+      "source": "Google Scholar"
+    },
+    {
+      "title": "Public television in Europe and its news on TikTok: Adapting to young audiences through solution journalism",
+      "year": 2026,
+      "venue": "Peter Lang, 2026",
+      "authors": [
+        "M Trillo Domínguez",
+        "JI Martin Neira",
+        "MD Olvera Lobo"
+      ],
+      "citations": 1,
+      "type": "Artículo",
+      "indexation": "Google Scholar",
+      "quartile": "",
+      "url": "https://scholar.google.com/citations?view_op=view_citation&hl=es&user=F5uwipkAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=F5uwipkAAAAJ:J_g5lzvAfSwC",
+      "keywords": [],
+      "lines": [
+        "Ecosistemas Digitales"
+      ],
+      "source": "Google Scholar"
+    },
+    {
+      "title": "Del mito de la\" Generación Dorada\" a la crisis actual: identificación y orgullo del hincha chileno ante el fracaso deportivo",
+      "year": 2026,
+      "venue": "Intersecciones en Comunicación 2 (20), 125-143, 2026",
+      "authors": [
+        "JIM Neira",
+        "C Benavides-Almarza"
+      ],
+      "citations": 0,
+      "type": "Artículo",
+      "indexation": "Google Scholar",
+      "quartile": "",
+      "url": "https://scholar.google.com/citations?view_op=view_citation&hl=es&user=F5uwipkAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=F5uwipkAAAAJ:vV6vV6tmYwMC",
+      "keywords": [],
+      "lines": [
+        "PDEC"
+      ],
+      "source": "Google Scholar"
     },
     {
       "title": "La construcción emocional del discurso político en Instagram: una aproximación lexicométrica",
       "year": 2026,
-      "venue": "Contratexto",
+      "venue": "Contratexto, 169-191, 2026",
       "authors": [
-        "Juan Ignacio Martín Neira"
+        "G Bustamante-Pavez",
+        "G Baquerizo-Neira",
+        "JI Martin-Neira"
       ],
       "citations": 0,
       "type": "Artículo",
-      "indexation": "ORCID",
+      "indexation": "Google Scholar",
       "quartile": "",
-      "url": "https://doi.org/10.26439/contratexto2026.n46.8566",
+      "url": "https://scholar.google.com/citations?view_op=view_citation&hl=es&user=F5uwipkAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=F5uwipkAAAAJ:lSLTfruPkqcC",
       "keywords": [],
       "lines": [
         "Ecosistemas Digitales"
       ],
-      "source": "ORCID"
-    },
-    {
-      "title": "From spectacle to prevention: a structured review of the literature on the media construction of health in sports",
-      "year": 2026,
-      "venue": "Observatorio (OBS*)",
-      "authors": [
-        "Juan Ignacio Martín Neira"
-      ],
-      "citations": 0,
-      "type": "Artículo",
-      "indexation": "ORCID",
-      "quartile": "",
-      "url": "https://doi.org/10.15847/OBS20262812",
-      "keywords": [],
-      "lines": [
-        "PDEC",
-        "Comunicación Científica",
-        "Ecosistemas Digitales"
-      ],
-      "source": "ORCID"
+      "source": "Google Scholar"
     },
     {
       "title": "La ciencia en la agenda deportiva: coberturas periodísticas emergentes en los Panamericanos Santiago 2023",
       "year": 2026,
-      "venue": "SciComm Report",
+      "venue": "SciComm Report 6, 1-18, 2026",
       "authors": [
-        "Juan Ignacio Martín Neira"
+        "JIM Neira",
+        "C Calmels-Martinez"
       ],
       "citations": 0,
-      "type": "Artículo",
-      "indexation": "ORCID",
+      "type": "Informe",
+      "indexation": "Informe",
       "quartile": "",
-      "url": "https://doi.org/10.32457/scr.v6.3621",
+      "url": "https://scholar.google.com/citations?view_op=view_citation&hl=es&user=F5uwipkAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=F5uwipkAAAAJ:YFjsv_pBGBYC",
       "keywords": [],
       "lines": [
         "PDEC",
         "Comunicación Científica"
       ],
-      "source": "ORCID"
+      "source": "Google Scholar"
     },
     {
-      "title": "Generative AI and migration narratives: algorithmic bias and discursive patterns in African migration to Spain",
+      "title": "From spectacle to prevention: a structured review of the literature on the media construction of health in sports",
       "year": 2026,
-      "venue": "Frontiers in Communication",
+      "venue": "Observatorio (OBS*), 1-17, 2026",
       "authors": [
-        "Juan Ignacio Martín Neira"
+        "JI Martin-Neira",
+        "MF Cerda-Díez"
       ],
       "citations": 0,
       "type": "Artículo",
-      "indexation": "ORCID",
+      "indexation": "Google Scholar",
       "quartile": "",
-      "url": "https://doi.org/10.3389/fcomm.2026.1829451",
+      "url": "https://scholar.google.com/citations?view_op=view_citation&hl=es&user=F5uwipkAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=F5uwipkAAAAJ:BqipwSGYUEgC",
       "keywords": [],
       "lines": [
-        "Comunicación Científica"
+        "PDEC",
+        "Comunicación Científica",
+        "Ecosistemas Digitales"
       ],
-      "source": "ORCID"
+      "source": "Google Scholar"
     },
     {
-      "title": "Dinámicas algorítmicas y resistencia juvenil ante el racismo en redes sociales",
+      "title": "Public Television in Europe and Its News on TikTok: Adapting to Young Audiences through Solution Journalism",
       "year": 2026,
-      "venue": "Revista ICONO 14. Revista científica de Comunicación y Tecnologías emergentes",
+      "venue": "TikTok Journalism News, media, and journalists in the short video era https …, 2026",
       "authors": [
-        "Juan Ignacio Martín Neira"
+        "M Magdalena Trillo-Domínguez",
+        "JI Martin-Neira",
+        "MD Olvera-Lobo"
       ],
       "citations": 0,
       "type": "Artículo",
-      "indexation": "ORCID",
+      "indexation": "Google Scholar",
       "quartile": "",
-      "url": "https://doi.org/10.7195/ri14.v24i1.2331",
+      "url": "https://scholar.google.com/citations?view_op=view_citation&hl=es&user=F5uwipkAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=F5uwipkAAAAJ:M3NEmzRMIkIC",
       "keywords": [],
       "lines": [
         "Ecosistemas Digitales"
       ],
-      "source": "ORCID"
+      "source": "Google Scholar"
     },
     {
-      "title": "Dr. Google vs. Dr. ChatGPT in Online Health Self-Consultation: A Scoping Review of Accuracy, Bias, and Actionability (2023–2025)",
+      "title": "Generative AI and Migration Narratives: Algorithmic Bias and Discursive Patterns in African Migration to Spain",
       "year": 2026,
-      "venue": "Informatics",
+      "venue": "Frontiers in Communication 11, 1829451, 2026",
       "authors": [
-        "Juan Ignacio Martín Neira"
+        "M Trillo-Domínguez",
+        "MD Olvera-Lobo",
+        "JI Martin-Neira"
       ],
       "citations": 0,
       "type": "Artículo",
-      "indexation": "ORCID",
+      "indexation": "Google Scholar",
       "quartile": "",
-      "url": "https://doi.org/10.3390/informatics13030041",
+      "url": "https://scholar.google.com/citations?view_op=view_citation&hl=es&user=F5uwipkAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=F5uwipkAAAAJ:iH-uZ7U-co4C",
       "keywords": [],
       "lines": [
         "Comunicación Científica"
       ],
-      "source": "ORCID"
+      "source": "Google Scholar"
+    },
+    {
+      "title": "Narrativas visuales en TikTok: Análisis del impacto en el Engagement según el tono de noticias científicas publicadas por medios de España y Chile",
+      "year": 2025,
+      "venue": "VISUAL REVIEW. International Visual Culture Review/Revista Internacional de …, 2025",
+      "authors": [
+        "JI Martin-Neira",
+        "J Irarrázaval",
+        "R Gómez"
+      ],
+      "citations": 6,
+      "type": "Artículo",
+      "indexation": "Google Scholar",
+      "quartile": "",
+      "url": "https://scholar.google.com/citations?view_op=view_citation&hl=es&user=F5uwipkAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=F5uwipkAAAAJ:qxL8FJ1GzNcC",
+      "keywords": [],
+      "lines": [
+        "Ecosistemas Digitales"
+      ],
+      "source": "Google Scholar"
     },
     {
       "title": "TikTok como plataforma de comunicación científica: técnicas y estilos que utilizan en esta red social los medios de comunicación tradicionales de España y Chile",
       "year": 2025,
-      "venue": "Anàlisi",
+      "venue": "Anàlisi 73, 17-39, 2025",
       "authors": [
-        "Juan Ignacio Martín Neira"
+        "JI Martin-Neira",
+        "J Irarrázaval",
+        "MF Cerda-Díez"
       ],
-      "citations": 0,
+      "citations": 2,
       "type": "Artículo",
-      "indexation": "ORCID",
+      "indexation": "Google Scholar",
       "quartile": "",
-      "url": "https://doi.org/10.5565/rev/analisi.3798",
+      "url": "https://scholar.google.com/citations?view_op=view_citation&hl=es&user=F5uwipkAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=F5uwipkAAAAJ:-f6ydRqryjwC",
       "keywords": [],
       "lines": [
         "Ecosistemas Digitales"
       ],
-      "source": "ORCID"
-    },
-    {
-      "title": "Del #Parati” al voto: estrategias expresivas e informativasde candidatos presidenciales Latinoamericanos en TikTok",
-      "year": 2025,
-      "venue": "Desde el Sur",
-      "authors": [
-        "Juan Ignacio Martín Neira"
-      ],
-      "citations": 0,
-      "type": "Artículo",
-      "indexation": "ORCID",
-      "quartile": "",
-      "url": "https://doi.org/10.21142/DES-1704-2025-0087",
-      "keywords": [],
-      "lines": [
-        "Ecosistemas Digitales"
-      ],
-      "source": "ORCID"
+      "source": "Google Scholar"
     },
     {
       "title": "Ensanchando la agenda temática del periodismo deportivo: análisis de las noticias con enfoque científico en la cobertura de los Juegos Olímpicos de París",
       "year": 2025,
-      "venue": "Obra digital",
+      "venue": "Obra digital, 105-122, 2025",
       "authors": [
-        "Juan Ignacio Martín Neira"
+        "JLR Torrijos",
+        "JIM Neira"
       ],
-      "citations": 0,
+      "citations": 2,
       "type": "Artículo",
-      "indexation": "ORCID",
+      "indexation": "Google Scholar",
       "quartile": "",
-      "url": "https://doi.org/10.25029/od.2025.460.28",
+      "url": "https://scholar.google.com/citations?view_op=view_citation&hl=es&user=F5uwipkAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=F5uwipkAAAAJ:IWHjjKOFINEC",
       "keywords": [],
       "lines": [
-        "PDEC"
+        "PDEC",
+        "Ecosistemas Digitales"
       ],
-      "source": "ORCID"
+      "source": "Google Scholar"
     },
     {
-      "title": "Narrativas Visuales en TikTok",
+      "title": "From# ForYou to the vote: Expressive and informative strategies of LatinAmerican presidential candidates on TikTok",
       "year": 2025,
-      "venue": "VISUAL REVIEW. International Visual Culture Review / Revista Internacional de Cultura Visual",
+      "venue": "Desde El Sur, 2025",
       "authors": [
-        "Juan Ignacio Martín Neira"
+        "G Baquerizo-Neira",
+        "G Bustamante-Pavez",
+        "JI Martin Neira"
       ],
-      "citations": 0,
+      "citations": 2,
       "type": "Artículo",
-      "indexation": "ORCID",
+      "indexation": "Google Scholar",
       "quartile": "",
-      "url": "https://doi.org/10.62161/revvisual.v17.5757",
+      "url": "https://scholar.google.com/citations?view_op=view_citation&hl=es&user=F5uwipkAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=F5uwipkAAAAJ:TQgYirikUcIC",
       "keywords": [],
       "lines": [
         "Ecosistemas Digitales"
       ],
-      "source": "ORCID"
+      "source": "Google Scholar"
+    },
+    {
+      "title": "Periodismo científico: Una herramienta necesaria en la sociedad de la desinformación e inmediatez",
+      "year": 2025,
+      "venue": "Centro de estudios de la Comunicación de la Universidad de los Andes (ECU …, 2025",
+      "authors": [
+        "JI Martin-Neira"
+      ],
+      "citations": 0,
+      "type": "Artículo",
+      "indexation": "Google Scholar",
+      "quartile": "",
+      "url": "https://scholar.google.com/citations?view_op=view_citation&hl=es&user=F5uwipkAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=F5uwipkAAAAJ:QIV2ME_5wuYC",
+      "keywords": [],
+      "lines": [
+        "Comunicación Científica"
+      ],
+      "source": "Google Scholar"
+    },
+    {
+      "title": "Del# Parati al voto: estrategias expresivas e informativas de candidatos presidenciales latinoamericanos en TikTok",
+      "year": 2025,
+      "venue": "Desde el Sur: Revista de Ciencias Humanas y Sociales de la Universidad …, 2025",
+      "authors": [
+        "GB Neira",
+        "GB Pavez",
+        "JIM Neira",
+        "RC Osorio"
+      ],
+      "citations": 0,
+      "type": "Artículo",
+      "indexation": "Google Scholar",
+      "quartile": "",
+      "url": "https://scholar.google.com/citations?view_op=view_citation&hl=es&user=F5uwipkAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=F5uwipkAAAAJ:ns9cj8rnVeAC",
+      "keywords": [],
+      "lines": [
+        "Comunicación Científica",
+        "Ecosistemas Digitales"
+      ],
+      "source": "Google Scholar"
+    },
+    {
+      "title": "COMUNICACIÓN DE LA CIENCIA EN CHILE",
+      "year": 2025,
+      "venue": "Google Scholar",
+      "authors": [
+        "MR Ábalos",
+        "NS Muñoz",
+        "GH Soiza",
+        "JIM Neira",
+        "JO Barrios",
+        "MP Rivera"
+      ],
+      "citations": 0,
+      "type": "Artículo",
+      "indexation": "Google Scholar",
+      "quartile": "",
+      "url": "https://scholar.google.com/citations?view_op=view_citation&hl=es&user=F5uwipkAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=F5uwipkAAAAJ:bEWYMUwI8FkC",
+      "keywords": [],
+      "lines": [
+        "Comunicación Científica"
+      ],
+      "source": "Google Scholar"
+    },
+    {
+      "title": "El periodismo científico en el actual ecosistema digital: Retos y alertas desde la perspectiva de los profesionales chilenos",
+      "year": 2024,
+      "venue": "Revista Mediterránea de Comunicación: Mediterranean Journal of Communication …, 2024",
+      "authors": [
+        "JI Martin-Neira",
+        "M Trillo Domínguez",
+        "MD Olvera-Lobo"
+      ],
+      "citations": 13,
+      "type": "Artículo",
+      "indexation": "Scopus",
+      "quartile": "Q2",
+      "url": "https://scholar.google.com/citations?view_op=view_citation&hl=es&user=F5uwipkAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=F5uwipkAAAAJ:8k81kl-MbHgC",
+      "keywords": [],
+      "lines": [
+        "Ecosistemas Digitales"
+      ],
+      "source": "Google Scholar"
     },
     {
       "title": "Periodismo deportivo con enfoque científico: un estudio de caso a partir de la experiencia del diario LUN de Chile",
       "year": 2024,
-      "venue": "Estudios sobre el Mensaje Periodístico",
+      "venue": "Estudios sobre el Mensaje Periodístico 30 (4), 885, 2024",
       "authors": [
-        "Juan Ignacio Martín Neira"
+        "JI Martin-Neira",
+        "JL Rojas-Torrijos"
       ],
-      "citations": 0,
+      "citations": 8,
       "type": "Artículo",
       "indexation": "Web of Science (WoS) / Scopus",
       "quartile": "Q2",
-      "url": "https://doi.org/10.5209/emp.95981",
+      "url": "https://scholar.google.com/citations?view_op=view_citation&hl=es&user=F5uwipkAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=F5uwipkAAAAJ:YOwf2qJgpHMC",
       "keywords": [],
       "lines": [
         "PDEC"
       ],
-      "source": "ORCID"
+      "source": "Google Scholar"
     },
     {
-      "title": "Instagram como Medio Informativo y de Sensibilización sobre los Menores Migrantes",
+      "title": "Instagram como medio informativo y de sensibilización sobre los menores migrantes: Buenas prácticas desde las ONGs en España",
       "year": 2024,
-      "venue": "VISUAL REVIEW. International Visual Culture Review / Revista Internacional de Cultura Visual",
+      "venue": "VISUAL REVIEW. International Visual Culture Review/Revista Internacional de …, 2024",
       "authors": [
-        "Juan Ignacio Martín Neira"
+        "M Trillo Domínguez",
+        "JI Martin-Neira",
+        "MD Olvera-Lobo"
       ],
-      "citations": 0,
+      "citations": 7,
       "type": "Artículo",
-      "indexation": "ORCID",
+      "indexation": "Google Scholar",
       "quartile": "",
-      "url": "https://doi.org/10.62161/revvisual.v16.5295",
+      "url": "https://scholar.google.com/citations?view_op=view_citation&hl=es&user=F5uwipkAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=F5uwipkAAAAJ:3fE2CSJIrl8C",
       "keywords": [],
       "lines": [
         "Ecosistemas Digitales"
       ],
-      "source": "ORCID"
+      "source": "Google Scholar"
     },
     {
-      "title": "Science journalism in the current digital ecosystem: challenges and alerts from the perspective of Chilean professionals,El periodismo científico en el actual ecosistema digital: retos y alertas desde la perspectiva de los profesionales chilenos",
+      "title": "Empoderamiento digital y cambio social: activismo afrodescendiente en TikTok",
       "year": 2024,
-      "venue": "Revista Mediterranea De Comunicacion",
+      "venue": "Los derechos de las mujeres en la sociedad digital, 630-652, 2024",
       "authors": [
-        "Juan Ignacio Martín Neira"
+        "M Trillo-Domínguez",
+        "JI Martin-Neira",
+        "MD Olvera-Lobo"
       ],
-      "citations": 0,
+      "citations": 2,
       "type": "Artículo",
-      "indexation": "ORCID",
+      "indexation": "Google Scholar",
       "quartile": "",
-      "url": "https://doi.org/10.14198/MEDCOM.25346",
+      "url": "https://scholar.google.com/citations?view_op=view_citation&hl=es&user=F5uwipkAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=F5uwipkAAAAJ:M3ejUd6NZC8C",
       "keywords": [],
       "lines": [
-        "Comunicación Científica",
         "Ecosistemas Digitales"
       ],
-      "source": "ORCID"
-    },
-    {
-      "title": "Evaluating the Effectiveness and Opinions of School Children in North Chile on an Alternative Audiovisual or Text Report for Communicating Science",
-      "year": 2023,
-      "venue": "Asia-Pacific Journal of Educational Management Research",
-      "authors": [
-        "Juan Ignacio Martín Neira"
-      ],
-      "citations": 0,
-      "type": "Artículo",
-      "indexation": "ORCID",
-      "quartile": "",
-      "url": "https://doi.org/10.21742/ajemr.2023.8.1.05",
-      "keywords": [],
-      "lines": [
-        "Comunicación Científica"
-      ],
-      "source": "ORCID"
+      "source": "Google Scholar"
     },
     {
       "title": "De la televisión a TikTok: Nuevos formatos audiovisuales para comunicar ciencia",
       "year": 2023,
-      "venue": "Comunicación y Sociedad",
+      "venue": "Comunicación y Sociedad, 1-27, 2023",
       "authors": [
-        "Juan Ignacio Martín Neira"
+        "JI Martin-Neira",
+        "M Trillo-Domínguez",
+        "MD Olvera-Lobo"
       ],
-      "citations": 0,
+      "citations": 60,
       "type": "Artículo",
       "indexation": "Scopus",
       "quartile": "Q2",
-      "url": "https://doi.org/10.32870/cys.v2023.8441",
+      "url": "https://scholar.google.com/citations?view_op=view_citation&hl=es&user=F5uwipkAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=F5uwipkAAAAJ:eQOLeE2rZwMC",
       "keywords": [],
       "lines": [
         "Comunicación Científica",
         "Ecosistemas Digitales"
       ],
-      "source": "ORCID"
+      "source": "Google Scholar"
     },
     {
-      "title": "Las redes sociales como vehículo del periodismo científico: 'Scoping Review'",
+      "title": "El periodismo científico ante la desinformación: decálogo de buenas prácticas en el entorno digital y transmedia",
       "year": 2023,
-      "venue": "index.comunicación",
+      "venue": "Revista ICONO 14. Revista científica de Comunicación y Tecnologías emergentes, 2023",
       "authors": [
-        "Juan Ignacio Martín Neira"
+        "JI Martin Neira",
+        "M Trillo Domínguez",
+        "MD Olvera Lobo"
       ],
-      "citations": 0,
+      "citations": 35,
       "type": "Artículo",
-      "indexation": "ORCID",
+      "indexation": "Google Scholar",
       "quartile": "",
-      "url": "https://doi.org/10.33732/ixc/13/01Lasred",
-      "keywords": [],
-      "lines": [
-        "Ecosistemas Digitales"
-      ],
-      "source": "ORCID"
-    },
-    {
-      "title": "Ibero-American journalism in the face of scientific disinformation: Fact-checkers’ initiatives on the social network Instagram,Periodismo iberoamericano ante la desinformación científica: experiencias de fact-checkers desde la red social Instagram",
-      "year": 2023,
-      "venue": "Profesional De La Informacion",
-      "authors": [
-        "Juan Ignacio Martín Neira"
-      ],
-      "citations": 0,
-      "type": "Artículo",
-      "indexation": "ORCID",
-      "quartile": "",
-      "url": "https://doi.org/10.3145/epi.2023.sep.03",
+      "url": "https://scholar.google.com/citations?view_op=view_citation&hl=es&user=F5uwipkAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=F5uwipkAAAAJ:LkGwnXOMwfcC",
       "keywords": [],
       "lines": [
         "Comunicación Científica",
         "Ecosistemas Digitales"
       ],
-      "source": "ORCID"
+      "source": "Google Scholar"
     },
     {
-      "title": "Science journalism against disinformation: decalogue of good practices in the digital and transmedia environment,O jornalismo científico face à desinformação: um decálogo de boas práticas no ambiente digital e transmedia,El periodismo científico ante la desinformación: decálogo de buenas prácticas en el entorno digital y transmedia",
+      "title": "Ibero-American journalism in the face of scientific disinformation: Fact-checkers´ initiatives on the social network Instagram",
       "year": 2023,
-      "venue": "Icono14",
+      "venue": "Profesional de la información 32 (5), 10, 2023",
       "authors": [
-        "Juan Ignacio Martín Neira"
+        "JIM Neira",
+        "MT Domínguez",
+        "MD Olvera-Lobo"
       ],
-      "citations": 0,
+      "citations": 24,
       "type": "Artículo",
-      "indexation": "ORCID",
-      "quartile": "",
-      "url": "https://doi.org/10.7195/ri14.v21i1.1949",
+      "indexation": "Web of Science (WoS) / Scopus",
+      "quartile": "Q1",
+      "url": "https://scholar.google.com/citations?view_op=view_citation&hl=es&user=F5uwipkAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=F5uwipkAAAAJ:NMxIlDl6LWMC",
       "keywords": [],
       "lines": [
         "Comunicación Científica",
         "Ecosistemas Digitales"
       ],
-      "source": "ORCID"
+      "source": "Google Scholar"
     },
     {
-      "title": "Scientific communication after the COVID-19 crisis: TikTok publishing strategies on the transmedia board,Comunicación científica tras la crisis del COVID-19: estrategias de publicación en TikTok en el tablero transmedia",
+      "title": "Las redes sociales como vehículo del periodismo científico:'Scoping Review'",
       "year": 2023,
-      "venue": "Revista Latina De Comunicacion Social",
+      "venue": "Index. comunicación: Revista científica en el ámbito de la Comunicación …, 2023",
       "authors": [
-        "Juan Ignacio Martín Neira"
+        "JI Martin-Neira",
+        "M Trillo Domínguez",
+        "MD Olvera-Lobo"
       ],
-      "citations": 0,
+      "citations": 23,
       "type": "Artículo",
-      "indexation": "ORCID",
+      "indexation": "Google Scholar",
       "quartile": "",
-      "url": "https://doi.org/10.4185/rlcs-2023-1841",
+      "url": "https://scholar.google.com/citations?view_op=view_citation&hl=es&user=F5uwipkAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=F5uwipkAAAAJ:YsMSGLbcyi4C",
       "keywords": [],
       "lines": [
-        "Comunicación Científica",
         "Ecosistemas Digitales"
       ],
-      "source": "ORCID"
+      "source": "Google Scholar"
     },
     {
-      "title": "Las voces que hablan en el periodismo científico: tipo de fuentes y temáticas que se presentan en la prensa escrita chilena",
-      "year": 2022,
-      "venue": "Journal of Science Communication América Latina",
+      "title": "El periodismo científico en el ecosistema digital: nuevo perfil profesional, narrativas y estrategias de comunicación desde la realidad chilena",
+      "year": 2023,
+      "venue": "Universidad de Granada, 2023",
       "authors": [
-        "Juan Ignacio Martín Neira"
+        "JI Martin Neira"
       ],
       "citations": 0,
       "type": "Artículo",
-      "indexation": "Scopus",
-      "quartile": "Q2",
-      "url": "https://doi.org/10.22323/3.05020204",
+      "indexation": "Google Scholar",
+      "quartile": "",
+      "url": "https://scholar.google.com/citations?view_op=view_citation&hl=es&user=F5uwipkAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=F5uwipkAAAAJ:0EnyYjriUFMC",
+      "keywords": [],
+      "lines": [
+        "Ecosistemas Digitales"
+      ],
+      "source": "Google Scholar"
+    },
+    {
+      "title": "Evaluating the Effectiveness and Opinions of School Children in North Chile on an Alternative Audiovisual or Text Report for Communicating Science",
+      "year": 2023,
+      "venue": "Asia-Pacific Journal of Educational Management Research 8 (1), 2023",
+      "authors": [
+        "SA González",
+        "JI Martin-Neira",
+        "A Orellana-McBride",
+        "JA Vásquez"
+      ],
+      "citations": 0,
+      "type": "Informe",
+      "indexation": "Informe",
+      "quartile": "",
+      "url": "https://scholar.google.com/citations?view_op=view_citation&hl=es&user=F5uwipkAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=F5uwipkAAAAJ:hqOjcs7Dif8C",
       "keywords": [],
       "lines": [
         "Comunicación Científica"
       ],
-      "source": "ORCID"
+      "source": "Google Scholar"
+    },
+    {
+      "title": "Comunicación científica tras la crisis del COVID-19: estrategias de publicación en TikTok en el tablero transmedia",
+      "year": 2022,
+      "venue": "Revista Latina de Comunicación Social, 2022",
+      "authors": [
+        "JIM Neira"
+      ],
+      "citations": 49,
+      "type": "Artículo",
+      "indexation": "Scopus",
+      "quartile": "Q2",
+      "url": "https://scholar.google.com/citations?view_op=view_citation&hl=es&user=F5uwipkAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=F5uwipkAAAAJ:Y0pCki6q_DkC",
+      "keywords": [],
+      "lines": [
+        "Comunicación Científica",
+        "Ecosistemas Digitales"
+      ],
+      "source": "Google Scholar"
     },
     {
       "title": "La divulgación científica en Instagram: usos y estrategias desde la praxis chilena",
       "year": 2022,
-      "venue": "Cuadernos.info",
+      "venue": "Cuadernos. info, 229-252, 2022",
       "authors": [
-        "Juan Ignacio Martín Neira"
+        "JI Martin-Neira",
+        "M Trillo-Domínguez",
+        "MD Olvera-Lobo"
       ],
-      "citations": 0,
+      "citations": 25,
+      "type": "Artículo",
+      "indexation": "Google Scholar",
+      "quartile": "",
+      "url": "https://scholar.google.com/citations?view_op=view_citation&hl=es&user=F5uwipkAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=F5uwipkAAAAJ:IjCSPb-OGe4C",
+      "keywords": [],
+      "lines": [
+        "Comunicación Científica",
+        "Ecosistemas Digitales"
+      ],
+      "source": "Google Scholar"
+    },
+    {
+      "title": "The dissemination of scientific news in the Chilean press: Analysis of digital and printed publications on coronavirus",
+      "year": 2022,
+      "venue": "Communication and plurality in a divergent context, 800-829, 2022",
+      "authors": [
+        "JI Martin-Neira",
+        "M Trillo-Domínguez",
+        "MD Olvera-Lobo"
+      ],
+      "citations": 10,
+      "type": "Artículo",
+      "indexation": "Google Scholar",
+      "quartile": "",
+      "url": "https://scholar.google.com/citations?view_op=view_citation&hl=es&user=F5uwipkAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=F5uwipkAAAAJ:ufrVoPGSRksC",
+      "keywords": [],
+      "lines": [
+        "Comunicación Científica",
+        "Ecosistemas Digitales"
+      ],
+      "source": "Google Scholar"
+    },
+    {
+      "title": "Las voces que hablan en el periodismo científico: Tipo de fuentes y temáticas que se presentan en la prensa escrita chilena",
+      "year": 2022,
+      "venue": "Journal of Science Communication América Latina 5 (02), A04, 2022",
+      "authors": [
+        "JI Martin-Neira"
+      ],
+      "citations": 6,
       "type": "Artículo",
       "indexation": "Scopus",
       "quartile": "Q2",
-      "url": "https://doi.org/10.7764/cdi.53.42515",
-      "keywords": [],
-      "lines": [
-        "Comunicación Científica",
-        "Ecosistemas Digitales"
-      ],
-      "source": "ORCID"
-    },
-    {
-      "title": "La divulgación de las noticias científicas en la prensa chilena: análisis de publicaciones digitales e impresas sobre el coronavirus",
-      "year": 2022,
-      "venue": "Comunicación y pluralidad en un contexto divergente",
-      "authors": [
-        "Juan Ignacio Martín Neira"
-      ],
-      "citations": 0,
-      "type": "Capítulo de libro",
-      "indexation": "ORCID",
-      "quartile": "",
-      "url": "https://www.dykinson.com/libros/comunicacion-y-pluralidad-en-un-contexto-divergente/9788413779232/",
-      "keywords": [],
-      "lines": [
-        "Comunicación Científica",
-        "Ecosistemas Digitales"
-      ],
-      "source": "ORCID"
-    },
-    {
-      "title": "Digital Journalism and Transmedia Narratives in the Communication of Science",
-      "year": 2022,
-      "venue": "Registro ORCID",
-      "authors": [
-        "Juan Ignacio Martín Neira"
-      ],
-      "citations": 0,
-      "type": "Capítulo de libro",
-      "indexation": "ORCID",
-      "quartile": "",
-      "url": "https://doi.org/10.4018/978-1-7998-9764-4.ch024",
-      "keywords": [],
-      "lines": [
-        "Comunicación Científica",
-        "Ecosistemas Digitales"
-      ],
-      "source": "ORCID"
-    },
-    {
-      "title": "COMUNICANDO RESULTADOS DE INVESTIGACIÓN Guía de comunicación científica escolar",
-      "year": 2019,
-      "venue": "Registro ORCID",
-      "authors": [
-        "Juan Ignacio Martín Neira"
-      ],
-      "citations": 0,
-      "type": "Artículo",
-      "indexation": "ORCID",
-      "quartile": "",
-      "url": "",
+      "url": "https://scholar.google.com/citations?view_op=view_citation&hl=es&user=F5uwipkAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=F5uwipkAAAAJ:Tyk-4Ss8FVUC",
       "keywords": [],
       "lines": [
         "Comunicación Científica"
       ],
-      "source": "ORCID"
+      "source": "Google Scholar"
+    },
+    {
+      "title": "Digital journalism and transmedia narratives in the communication of science: From disruption to reinvention",
+      "year": 2022,
+      "venue": "Handbook of Research on Digital Transformation Management and Tools, 531-555, 2022",
+      "authors": [
+        "JI Martin-Neira",
+        "MT Domínguez",
+        "MD Olvera-Lobo"
+      ],
+      "citations": 6,
+      "type": "Capítulo de libro",
+      "indexation": "Capítulo de libro",
+      "quartile": "",
+      "url": "https://scholar.google.com/citations?view_op=view_citation&hl=es&user=F5uwipkAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=F5uwipkAAAAJ:UeHWp8X0CEIC",
+      "keywords": [],
+      "lines": [
+        "Comunicación Científica",
+        "Ecosistemas Digitales"
+      ],
+      "source": "Google Scholar"
+    },
+    {
+      "title": "Comunicando resultados de investigación: Guía de comunicación científica escolar",
+      "year": 2019,
+      "venue": "Comunicando resultados de investigación: Guía de comunicación científica …, 2019",
+      "authors": [
+        "SA González",
+        "D Piñones-Tapia",
+        "M Pizarro",
+        "JI Martin-Neira"
+      ],
+      "citations": 0,
+      "type": "Artículo",
+      "indexation": "Google Scholar",
+      "quartile": "",
+      "url": "https://scholar.google.com/citations?view_op=view_citation&hl=es&user=F5uwipkAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=F5uwipkAAAAJ:qjMakFHDy7sC",
+      "keywords": [],
+      "lines": [
+        "Comunicación Científica"
+      ],
+      "source": "Google Scholar"
+    },
+    {
+      "title": "Efectividad de las estrategias comunicacionales en divulgación científica para escolares en el norte de Chile",
+      "year": 2018,
+      "venue": "Google Scholar",
+      "authors": [
+        "JI Martin-Neira",
+        "CMB Galbis"
+      ],
+      "citations": 0,
+      "type": "Artículo",
+      "indexation": "Google Scholar",
+      "quartile": "",
+      "url": "https://scholar.google.com/citations?view_op=view_citation&hl=es&user=F5uwipkAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=F5uwipkAAAAJ:u-x6o8ySG0sC",
+      "keywords": [],
+      "lines": [
+        "Comunicación Científica"
+      ],
+      "source": "Google Scholar"
+    },
+    {
+      "title": "Creación de material audiovisual en base al modelo conceptual-metodológico para la enseñanza-aprendizaje del desarrollo rural sustentable",
+      "year": 2012,
+      "venue": "UNIVERSIDAD DE LA SERENA, 2012",
+      "authors": [
+        "G Balut Galeb",
+        "JI Martin-Neira",
+        "H Schwenn Canevaro"
+      ],
+      "citations": 0,
+      "type": "Artículo",
+      "indexation": "Google Scholar",
+      "quartile": "",
+      "url": "https://scholar.google.com/citations?view_op=view_citation&hl=es&user=F5uwipkAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=F5uwipkAAAAJ:2osOgNQ5qMEC",
+      "keywords": [],
+      "lines": [
+        "PDEC"
+      ],
+      "source": "Google Scholar"
     }
   ]
 }
