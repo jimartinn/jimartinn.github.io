@@ -21,7 +21,9 @@ function normalizeText(str) {
 
 function isSelfAuthor(name) {
   const n = normalizeText(name);
-  return (n.includes("martin") && n.includes("neira")) || (n.includes("juan") && n.includes("martin"));
+  return (n.includes("martin") && n.includes("neira")) ||
+         (n.includes("ji") && n.includes("martin")) ||
+         (n.includes("juan") && n.includes("martin"));
 }
 
 function extractKeywordsFromPubs(pubs) {
@@ -30,7 +32,6 @@ function extractKeywordsFromPubs(pubs) {
 
   pubs.forEach(p => {
     const terms = new Set();
-    // 1. Conceptos/tópicos explícitos si vienen de OpenAlex
     if (Array.isArray(p.keywords) && p.keywords.length > 0) {
       p.keywords.forEach(k => {
         const clean = k.trim();
@@ -39,7 +40,6 @@ function extractKeywordsFromPubs(pubs) {
         }
       });
     }
-    // 2. Palabras significativas del título
     const words = (p.title || "")
       .replace(/[^\p{L}\s-]/gu, " ")
       .split(/\s+/)
@@ -62,9 +62,7 @@ function extractKeywordsFromPubs(pubs) {
     });
   });
 
-  const sorted = Object.entries(freq)
-    .sort((a, b) => b[1] - a[1]);
-
+  const sorted = Object.entries(freq).sort((a, b) => b[1] - a[1]);
   return { freq, cooccur, sorted };
 }
 
@@ -82,7 +80,6 @@ function computeBibliometrics(pubs) {
   const annualCounts = years.map(y => byYear[y].count);
   const annualAvgCites = years.map(y => +(byYear[y].cites / byYear[y].count).toFixed(1));
 
-  // Red de coautoría
   const coauthorMap = {};
   pubs.forEach(p => {
     const authors = Array.isArray(p.authors) ? p.authors : [];
@@ -99,7 +96,6 @@ function computeBibliometrics(pubs) {
 
   const coauthors = Object.values(coauthorMap).sort((a, b) => b.weight - a.weight);
 
-  // Citas e índice h
   const citesArr = pubs.map(p => Number(p.citations || 0)).sort((a, b) => b - a);
   const totalCites = citesArr.reduce((s, v) => s + v, 0);
   let hIndex = 0;
@@ -232,8 +228,8 @@ function renderCoauthorNetwork(metrics) {
   const edgeTraces = [];
   const nodeX = [0];
   const nodeY = [0];
-  const nodeText = ["Juan Ignacio Martín Neira"];
-  const nodeHover = [`<b>Dr. Juan Ignacio Martín Neira</b><br>${metrics.totalPubs} publicaciones registradas`];
+  const nodeText = ["Juan Ignacio Martin Neira"];
+  const nodeHover = [`<b>Dr. Juan Ignacio Martin Neira</b><br>${metrics.totalPubs} publicaciones registradas`];
   const nodeSize = [30];
   const nodeColor = ["#0F1E36"];
   const nodeLineColor = ["#10B981"];
