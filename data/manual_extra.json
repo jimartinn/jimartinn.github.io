@@ -1,6 +1,6 @@
 {
   "contacto": {
-    "email": "jmartin@uandes.cl",
+    "email": "jimartinn@uandes.cl",
     "redes_sociales": [
       {
         "nombre": "Instagram",
@@ -209,14 +209,3 @@
     {
       "nombre": "ACHIPEC",
       "rol": "Asociación Chilena de Periodistas y Profesionales para la Comunicación de la Ciencia"
-    },
-    {
-      "nombre": "Universidad de La Serena",
-      "rol": "Colaboración académica y divulgación regional"
-    },
-    {
-      "nombre": "Red MiVoz · El Día · La Región",
-      "rol": "Alianzas territoriales y prensa regional PDEC"
-    }
-  ]
-}
