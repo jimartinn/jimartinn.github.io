@@ -1,6 +1,6 @@
 {
   "contacto": {
-    "email": "jmartin@uandes.cl"
+    "email": "jimartinn@uandes.cl"
   },
   "publicaciones_adicionales": [
     {
@@ -239,7 +239,7 @@
   },
   "redes_colaborativas": [
     {
-      "nombre": "Universidad de los Andes (FCOM & CEC)",
+      "nombre": "Universidad de los Andes (FCOM)",
       "rol": "Afiliación académica principal · Comité Académico Doctorado"
     },
     {
@@ -255,12 +255,10 @@
       "rol": "Vinculación en periodismo científico y volumen conmemorativo 50 años"
     },
     {
-      "nombre": "Universidad de La Serena",
-      "rol": "Colaboración académica y divulgación regional en Coquimbo"
+ 
     },
     {
-      "nombre": "Red MiVoz · El Día · La Región",
-      "rol": "Alianzas territoriales y estudios de prensa regional y PDEC"
+   
     }
   ]
 }
