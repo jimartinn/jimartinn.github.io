@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dr. Juan Ignacio Martín Neira | PDEC · Comunicación Científica y Deportiva</title>
+  <meta name="description" content="Sitio académico de Juan Ignacio Martín Neira, Profesor Asistente en la Facultad de Comunicación UANDES. Investigación en Periodismo Deportivo con enfoque Científico (PDEC), comunicación científica y ecosistemas digitales." />
+  <meta property="og:title" content="Dr. Juan Ignacio Martín Neira | Comunicación Científica y PDEC" />
+  <meta property="og:description" content="Investigación, observatorio bibliométrico en vivo, docencia y divulgación en ciencia y deporte." />
+  <meta property="og:type" content="website" />
+
+  <!-- Tipografías editoriales y deportivas -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,500&display=swap" rel="stylesheet">
+
+  <!-- Iconos Phosphor (livianos y limpios) -->
+  <script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+  <!-- Plotly.js para el observatorio bibliométrico interactivo -->
+  <script src="https://cdn.plot.ly/plotly-2.32.0.min.js"></script>
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Barra superior editorial -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Inicio Dr. Juan Ignacio Martín Neira">
+        <span class="brand-badge">PDEC</span>
+        <span class="brand-text">
+          <strong>J. I. Martín Neira</strong>
+          <small>Ciencia · Deporte · Medios</small>
+        </span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Abrir menú de navegación" aria-expanded="false">
+        <i class="ph ph-list"></i>
+      </button>
+
+      <nav class="site-nav" id="siteNav" aria-label="Navegación principal">
+        <a href="#pdec" class="nav-link nav-link-pdec">PDEC</a>
+        <a href="#publicaciones" class="nav-link">Publicaciones &amp; Métricas</a>
+        <a href="#proyectos" class="nav-link">Proyectos</a>
+        <a href="#biografia" class="nav-link">Biografía</a>
+        <a href="#docencia" class="nav-link">Docencia</a>
+        <a href="#vinculacion" class="nav-link">Charlas &amp; VcM</a>
+        <a href="#redes" class="nav-link nav-cta">Contacto &amp; Redes</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- =====================================================
+         1. PORTADA EDITORIAL (HERO)
+    ====================================================== -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="editorial-eyebrow">
+            <span class="dot-live"></span>
+            Comunicación Científica · Periodismo Deportivo · Ecosistemas Digitales
+          </div>
+          <h1 class="hero-title">Dr. Juan Ignacio Martín Neira</h1>
+          <p class="hero-subtitle">
+            Profesor Asistente en la <strong>Facultad de Comunicación de la Universidad de los Andes (Chile)</strong>. Periodista y Doctor en Ciencias Sociales por la <strong>Universidad de Granada (España)</strong>. Impulsor del marco <strong>Periodismo Deportivo con enfoque Científico (PDEC)</strong>.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#pdec" class="btn btn-primary">
+              <i class="ph ph-pulse"></i> Conocer el enfoque PDEC
+            </a>
+            <a href="#publicaciones" class="btn btn-secondary">
+              <i class="ph ph-chart-line-up"></i> Observatorio de Publicaciones
+            </a>
+            <a href="assets/CV-Juan-Ignacio-Martin.pdf" class="btn btn-ghost" target="_blank" rel="noopener">
+              <i class="ph ph-file-pdf"></i> Descargar CV
+            </a>
+          </div>
+
+          <div class="academic-links" aria-label="Perfiles académicos">
+            <a href="https://orcid.org/0000-0001-9754-1177" target="_blank" rel="noopener" class="profile-pill">
+              <span class="pill-dot orcid"></span> ORCID
+            </a>
+            <a href="https://scholar.google.com/citations?user=F5uwipkAAAAJ&hl=es" target="_blank" rel="noopener" class="profile-pill">
+              <span class="pill-dot scholar"></span> Google Scholar
+            </a>
+            <a href="https://investigadores.uandes.cl/es/persons/juan-ignacio-mart%C3%ADn-neira/" target="_blank" rel="noopener" class="profile-pill">
+              <span class="pill-dot uandes"></span> Pure UANDES
+            </a>
+            <a href="https://cl.linkedin.com/in/juan-ignacio-martin-neira" target="_blank" rel="noopener" class="profile-pill">
+              <span class="pill-dot linkedin"></span> LinkedIn
+            </a>
+            <a href="https://www.researchgate.net/profile/Juan-Ignacio-Martin-Neira" target="_blank" rel="noopener" class="profile-pill">
+              <span class="pill-dot rg"></span> ResearchGate
+            </a>
+          </div>
+        </div>
+
+        <aside class="hero-card">
+          <div class="portrait-wrap">
+            <img
+              src="assets/foto-perfil.jpg"
+              alt="Fotografía profesional de Juan Ignacio Martín Neira"
+              class="portrait-img"
+              onerror="this.style.display='none'; document.getElementById('portraitFallback').style.display='flex';"
+            />
+            <div class="portrait-fallback" id="portraitFallback" style="display:none;">
+              <span>JM</span>
+              <small>Sube tu foto en<br>assets/foto-perfil.jpg</small>
+            </div>
+            <div class="portrait-tag">FCOM · UANDES</div>
+          </div>
+
+          <div class="telemetry-panel">
+            <div class="telemetry-header">
+              <span>TELEMETRÍA ACADÉMICA</span>
+              <span class="telemetry-source" id="heroSyncBadge">Conectando…</span>
+            </div>
+            <div class="telemetry-grid">
+              <div class="telemetry-stat">
+                <span class="stat-value" id="heroPubs">—</span>
+                <span class="stat-label">Publicaciones</span>
+              </div>
+              <div class="telemetry-stat">
+                <span class="stat-value" id="heroCites">—</span>
+                <span class="stat-label">Citas totales</span>
+              </div>
+              <div class="telemetry-stat">
+                <span class="stat-value" id="heroHindex">—</span>
+                <span class="stat-label">Índice h</span>
+              </div>
+              <div class="telemetry-stat">
+                <span class="stat-value" id="heroCoauthors">—</span>
+                <span class="stat-label">Coautores</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Cinta de 3 líneas de investigación -->
+      <div class="container">
+        <div class="lines-strip">
+          <article class="line-card accent-crimson">
+            <span class="line-num">01</span>
+            <h3>Periodismo Deportivo con enfoque Científico (PDEC)</h3>
+            <p>Cruce entre evidencia científica, medicina deportiva, ciencia de datos y narrativas periodísticas para superar la cobertura resultadista.</p>
+          </article>
+          <article class="line-card accent-emerald">
+            <span class="line-num">02</span>
+            <h3>Comunicación y Periodismo Científico</h3>
+            <p>Lenguaje claro, combate a la desinformación, divulgación territorial descentralizada y políticas públicas de cultura científica (CTCI).</p>
+          </article>
+          <article class="line-card accent-navy">
+            <span class="line-num">03</span>
+            <h3>Ecosistemas Digitales y Nuevas Narrativas</h3>
+            <p>Periodismo en TikTok, periodismo de soluciones, videojuegos educativos científicos y estrategias digitales para audiencias jóvenes.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         2. EJE INSIGNIA: PDEC
+    ====================================================== -->
+    <section class="pdec-section" id="pdec">
+      <div class="pdec-bg-pattern" aria-hidden="true"></div>
+      <div class="container pdec-content">
+        <div class="section-header-dark">
+          <span class="section-kicker kicker-emerald">MARCO DE INVESTIGACIÓN Y TRANSFERENCIA</span>
+          <h2>Periodismo Deportivo con enfoque Científico (PDEC)</h2>
+          <p class="lead-dark">
+            El deporte es uno de los fenómenos culturales de mayor alcance social y, a la vez, un laboratorio cotidiano de fisiología, salud pública, tecnología, psicología y análisis de datos. El <strong>PDEC</strong> propone un modelo teórico y práctico para elevar la calidad del periodismo deportivo integrando evidencia científica rigurosa con narrativa accesible.
+          </p>
+        </div>
+
+        <div class="pdec-pillars">
+          <article class="pillar-card">
+            <div class="pillar-icon"><i class="ph ph-users-three"></i></div>
+            <span class="pillar-tag">CRITERIO 01</span>
+            <h3>Fuentes Expertas Diversas</h3>
+            <p>Incorporación sistemática de investigadores, médicos del deporte, kinesiólogos y especialistas con foco en paridad de género y voces regionales.</p>
+          </article>
+
+          <article class="pillar-card">
+            <div class="pillar-icon"><i class="ph ph-microscope"></i></div>
+            <span class="pillar-tag">CRITERIO 02</span>
+            <h3>Profundidad Explicativa</h3>
+            <p>Traducción en lenguaje claro de procesos biológicos, prevención de lesiones, biomecánica, salud mental y evidencia científica verificada.</p>
+          </article>
+
+          <article class="pillar-card">
+            <div class="pillar-icon"><i class="ph ph-chart-bar"></i></div>
+            <span class="pillar-tag">CRITERIO 03</span>
+            <h3>Datos y Narrativa Visual</h3>
+            <p>Uso periodístico de métricas, visualizaciones, infografías y formatos digitales (video breve, interactivos) respaldados en evidencia.</p>
+          </article>
+
+          <article class="pillar-card">
+            <div class="pillar-icon"><i class="ph ph-trophy"></i></div>
+            <span class="pillar-tag">CRITERIO 04</span>
+            <h3>Amplitud e Inclusión Temática</h3>
+            <p>Visibilización más allá del fútbol masculino comercial: salud comunitaria, deporte femenino, disciplinas paralímpicas y deporte regional.</p>
+          </article>
+        </div>
+
+        <div class="pdec-fronts">
+          <div class="pdec-fronts-copy">
+            <span class="fronts-label">FRENTES ACTIVOS DEL PDEC</span>
+            <h3>De la investigación empírica al observatorio de medios</h3>
+            <ul class="fronts-list">
+              <li><strong>Prensa regional chilena:</strong> análisis de cobertura de lesiones, salud y rendimiento deportivo en <em>Diario El Día</em> y <em>La Región</em> (Coquimbo y La Serena).</li>
+              <li><strong>Megaeventos internacionales:</strong> estudio comparado de cobertura científica, médica y tecnológica del Mundial FIFA 2026 en <em>The Athletic</em>, <em>El País</em>, <em>BBC</em> y <em>LUN</em>.</li>
+              <li><strong>Plataformas digitales y divulgación:</strong> formatos breves en TikTok, alfabetización científica a través del deporte y proyección del <em>Observatorio PDEC</em>.</li>
+            </ul>
+          </div>
+          <div class="pdec-cta-box">
+            <h4>¿Trabajas en un medio, club o centro de investigación?</h4>
+            <p>Abierto a alianzas de investigación, capacitaciones para redacciones deportivas, consultorías editoriales y entrevistas sobre ciencia y deporte.</p>
+            <div class="pdec-cta-actions">
+              <button type="button" class="btn btn-emerald" id="btnFilterPdec">
+                <i class="ph ph-funnel"></i> Ver publicaciones PDEC
+              </button>
+              <a href="#redes" class="btn btn-outline-light">
+                <i class="ph ph-paper-plane-tilt"></i> Proponer colaboración
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         3. PUBLICACIONES & OBSERVATORIO BIBLIOMÉTRICO EN VIVO
+    ====================================================== -->
+    <section class="section" id="publicaciones">
+      <div class="container">
+        <div class="section-header-split">
+          <div>
+            <span class="section-kicker kicker-crimson">PRODUCCIÓN CIENTÍFICA · ACTUALIZACIÓN AUTOMÁTICA</span>
+            <h2>Publicaciones y Observatorio Bibliométrico</h2>
+            <p class="section-lead">
+              Catálogo unificado de artículos indexados, capítulos de libro e informes técnicos, con visualizaciones interactivas sincronizadas con <strong>ORCID + OpenAlex</strong> (y actualización programada vía GitHub Actions).
+            </p>
+          </div>
+          <div class="sync-controls">
+            <div class="sync-status" id="syncStatusBox">
+              <span class="sync-dot"></span>
+              <div>
+                <strong id="syncStatusTitle">Cargando métricas…</strong>
+                <small id="syncStatusDate">ORCID 0000-0001-9754-1177</small>
+              </div>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="btnLiveSync" title="Consultar OpenAlex en tiempo real">
+              <i class="ph ph-arrows-clockwise"></i> Sincronizar en vivo
+            </button>
+          </div>
+        </div>
+
+        <!-- Tarjetas KPI superiores -->
+        <div class="kpi-grid">
+          <div class="kpi-card kpi-primary">
+            <span class="kpi-label">Publicaciones Registradas</span>
+            <strong class="kpi-number" id="kpiTotalPubs">—</strong>
+            <span class="kpi-meta" id="kpiWindowMeta">Artículos, capítulos e informes</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Citas Acumuladas</span>
+            <strong class="kpi-number" id="kpiTotalCites">—</strong>
+            <span class="kpi-meta" id="kpiAvgCites">Promedio por artículo</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Índice h (OpenAlex)</span>
+            <strong class="kpi-number" id="kpiHindex">—</strong>
+            <span class="kpi-meta" id="kpiI10">Impacto sostenido</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Red de Coautoría</span>
+            <strong class="kpi-number" id="kpiCoauthors">—</strong>
+            <span class="kpi-meta">Investigadores colaboradores</span>
+          </div>
+        </div>
+
+        <!-- Panel de Visualizaciones Bibliométricas (estilo ClaustroMetricsApp) -->
+        <div class="viz-wrapper">
+          <div class="viz-tabs" role="tablist" aria-label="Visualizaciones bibliométricas">
+            <button class="viz-tab active" data-viz="overview" role="tab" aria-selected="true">
+              <i class="ph ph-chart-bar"></i> Producción y Temas
+            </button>
+            <button class="viz-tab" data-viz="network" role="tab" aria-selected="false">
+              <i class="ph ph-share-network"></i> Red de Coautoría
+            </button>
+            <button class="viz-tab" data-viz="thematic" role="tab" aria-selected="false">
+              <i class="ph ph-squares-four"></i> Mapa Temático &amp; TreeMap
+            </button>
+          </div>
+
+          <!-- Pestaña 1: Producción anual + Conceptos frecuentes -->
+          <div class="viz-panel active" id="viz-overview">
+            <div class="viz-grid-2">
+              <div class="chart-card">
+                <div class="chart-card-header">
+                  <h3><i class="ph ph-chart-line-up"></i> 1. Producción Científica Anual y Citas Promedio</h3>
+                  <span class="chart-badge" id="badgeYears">Histórico</span>
+                </div>
+                <div id="chartAnnual" class="plotly-box"></div>
+              </div>
+
+              <div class="chart-card">
+                <div class="chart-card-header">
+                  <h3><i class="ph ph-tag"></i> 2. Conceptos y Áreas Temáticas Frecuentes</h3>
+                  <span class="chart-badge">Frecuencia</span>
+                </div>
+                <div id="chartTopicsBar" class="plotly-box"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pestaña 2: Red de Coautoría -->
+          <div class="viz-panel" id="viz-network">
+            <div class="chart-card">
+              <div class="chart-card-header">
+                <h3><i class="ph ph-graph"></i> 3. Red de Colaboración Científica (Coautoría)</h3>
+                <span class="chart-badge" id="badgeCoauthors">Interactiva (Plotly)</span>
+              </div>
+              <p class="chart-caption">Pasa el cursor sobre cada nodo para ver las publicaciones compartidas. El grosor del enlace refleja la intensidad de colaboración.</p>
+              <div id="chartNetwork" class="plotly-box plotly-tall"></div>
+            </div>
+          </div>
+
+          <!-- Pestaña 3: Mapa Temático Estratégico + Word TreeMap -->
+          <div class="viz-panel" id="viz-thematic">
+            <div class="viz-grid-2">
+              <div class="chart-card">
+                <div class="chart-card-header">
+                  <h3><i class="ph ph-compass"></i> 4. Mapa Temático Estratégico</h3>
+                  <span class="chart-badge">Centralidad vs. Densidad</span>
+                </div>
+                <div id="chartStrategic" class="plotly-box"></div>
+              </div>
+
+              <div class="chart-card">
+                <div class="chart-card-header">
+                  <h3><i class="ph ph-grid-four"></i> 5. TreeMap de Conceptos Temáticos</h3>
+                  <div class="chart-select-wrap">
+                    <label for="treemapTop">Top:</label>
+                    <select id="treemapTop">
+                      <option value="15">15</option>
+                      <option value="25" selected>25</option>
+                    </select>
+                  </div>
+                </div>
+                <div id="chartTreemap" class="plotly-box"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Registro Interactivo de Publicaciones -->
+        <div class="pubs-registry">
+          <div class="registry-toolbar">
+            <div class="filter-pills" id="pubFilters" role="group" aria-label="Filtrar publicaciones">
+              <button class="filter-pill active" data-filter="all">Todos</button>
+              <button class="filter-pill pill-pdec" data-filter="PDEC">PDEC</button>
+              <button class="filter-pill" data-filter="Comunicación Científica">Comunicación Científica</button>
+              <button class="filter-pill" data-filter="Ecosistemas Digitales">Ecosistemas Digitales</button>
+              <button class="filter-pill" data-filter="Artículo">Artículos</button>
+              <button class="filter-pill" data-filter="Capítulo de libro">Capítulos</button>
+              <button class="filter-pill" data-filter="Informe">Informes</button>
+            </div>
+
+            <div class="search-sort">
+              <div class="search-input-wrap">
+                <i class="ph ph-magnifying-glass"></i>
+                <input type="search" id="pubSearch" placeholder="Buscar por título, revista, año o coautor…" />
+              </div>
+              <select id="pubSort" aria-label="Ordenar publicaciones">
+                <option value="year_desc">Más recientes</option>
+                <option value="cites_desc">Más citadas</option>
+                <option value="title_asc">Título (A–Z)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="registry-meta">
+            <span id="pubCountLabel">Mostrando publicaciones…</span>
+            <button type="button" class="text-btn" id="btnResetFilters" style="display:none;">Limpiar filtros</button>
+          </div>
+
+          <div class="table-responsive">
+            <table class="pubs-table">
+              <thead>
+                <tr>
+                  <th>Publicación y Coautores</th>
+                  <th>Revista / Editorial</th>
+                  <th>Año</th>
+                  <th>Indexación / Tipo</th>
+                  <th>Citas</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="pubsTableBody">
+                <tr>
+                  <td colspan="6" class="loading-cell">Cargando registro de publicaciones…</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         4. PROYECTOS DE INVESTIGACIÓN Y DIVULGACIÓN
+    ====================================================== -->
+    <section class="section section-tinted" id="proyectos">
+      <div class="container">
+        <span class="section-kicker kicker-emerald">AGENDA DE INVESTIGACIÓN Y TRANSFERENCIA</span>
+        <h2>Proyectos de Investigación y Divulgación</h2>
+        <p class="section-lead">Iniciativas empíricas en curso junto a proyectos emblemáticos de comunicación pública de la ciencia y desarrollo territorial.</p>
+
+        <div class="projects-grid" id="projectsContainer">
+          <!-- Renderizado dinámicamente desde data/manual_extra.json -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         5. BIOGRAFÍA Y TRAYECTORIA
+    ====================================================== -->
+    <section class="section" id="biografia">
+      <div class="container">
+        <div class="bio-layout">
+          <div class="bio-main">
+            <span class="section-kicker kicker-crimson">PERFIL PROFESIONAL</span>
+            <h2>Biografía y Trayectoria</h2>
+
+            <div class="bio-switcher">
+              <button type="button" class="bio-tab active" data-bio="short">Bio breve (prensa y eventos)</button>
+              <button type="button" class="bio-tab" data-bio="long">Bio extensa (académica)</button>
+              <button type="button" class="btn-copy-bio" id="btnCopyBio">
+                <i class="ph ph-copy"></i> Copiar reseña
+              </button>
+            </div>
+
+            <div class="bio-text-box" id="bioShort">
+              <p>
+                <strong>Juan Ignacio Martín Neira</strong> es periodista y Doctor en Ciencias Sociales por la Universidad de Granada (España). Actualmente se desempeña como Profesor Asistente en la Facultad de Comunicación de la Universidad de los Andes (Chile) e integra el Comité Académico del Doctorado en Comunicación de la misma casa de estudios. Con más de 13 años de trayectoria profesional —12 dedicados a la comunicación de la ciencia—, impulsa el marco de <strong>Periodismo Deportivo con enfoque Científico (PDEC)</strong> y desarrolla investigaciones sobre comunicación científica, ecosistemas digitales, periodismo en TikTok y alfabetización mediática. Es investigador miembro de la Asociación Chilena de Investigadores en Comunicación (INCOM).
+              </p>
+            </div>
+
+            <div class="bio-text-box" id="bioLong" style="display:none;">
+              <p>
+                Periodista titulado y Doctor en Ciencias Sociales por la Universidad de Granada (España), <strong>Juan Ignacio Martín Neira</strong> combina más de una década de gestión en divulgación científica territorial con una agenda activa de investigación académica en comunicación de la ciencia, periodismo deportivo y plataformas digitales.
+              </p>
+              <p>
+                Entre 2014 y 2021 lideró el área de comunicaciones del Proyecto <strong>PAR Explora Coquimbo</strong>, donde editó la revista digital de divulgación <em>El Explorador</em> (2016–2021), condujo el espacio de entrevistas <em>Ciencia Latente</em> e impulsó redes de colaboración con medios regionales y comunidades educativas en el norte de Chile.
+              </p>
+              <p>
+                Desde 2024 es Profesor Asistente en la Facultad de Comunicación de la Universidad de los Andes, donde dicta cursos de pregrado y postgrado, dirige investigación doctoral y forma parte del Comité Académico del Doctorado en Comunicación. Su producción incluye artículos en revistas indexadas en Scopus y Web of Science, capítulos en libros internacionales (como <em>TikTok Journalism</em> y el volumen conmemorativo de los 50 años de ACHIPEC) e informes de política pública, incluyendo su participación como experto en la Mesa Temática de Comunicación y Divulgación de la CTCI para la Estrategia Nacional 2026.
+              </p>
+            </div>
+          </div>
+
+          <aside class="timeline-card">
+            <h3>Hitos de Trayectoria</h3>
+            <ol class="timeline">
+              <li>
+                <span class="tl-year">2024 — Actualidad</span>
+                <strong>Profesor Asistente · Facultad de Comunicación UANDES</strong>
+                <p>Investigación en PDEC y comunicación científica, docencia de pregrado/postgrado y Comité Académico del Doctorado en Comunicación.</p>
+              </li>
+              <li>
+                <span class="tl-year">2026</span>
+                <strong>Experto Mesa Temática CTCI &amp; Informe CEC UANDES</strong>
+                <p>Participación en la actualización de la Estrategia Nacional de CTCI y autor del 7° Informe del Centro de Estudios de la Comunicación.</p>
+              </li>
+              <li>
+                <span class="tl-year">2020 — 2024</span>
+                <strong>Doctorado en Ciencias Sociales · Universidad de Granada</strong>
+                <p>Formación doctoral en España, coautorías internacionales y consolidación de la línea en periodismo científico y plataformas digitales.</p>
+              </li>
+              <li>
+                <span class="tl-year">2014 — 2021</span>
+                <strong>Encargado de Comunicaciones · PAR Explora Coquimbo</strong>
+                <p>Siete años liderando divulgación científica regional, edición de la revista <em>El Explorador</em> y conducción de <em>Ciencia Latente</em>.</p>
+              </li>
+            </ol>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         6. DOCENCIA Y FORMACIÓN
+    ====================================================== -->
+    <section class="section section-tinted" id="docencia">
+      <div class="container">
+        <span class="section-kicker kicker-emerald">PREGRADO · POSTGRADO · DIRECCIÓN DE TESIS</span>
+        <h2>Docencia y Sello Formativo</h2>
+        <p class="section-lead">
+          Formación orientada a la práctica periodística real: simulaciones de redacción y ecosistemas digitales, verificación de fuentes, producción de contenidos científicos para redes sociales y uso ético y transparente de inteligencia artificial.
+        </p>
+
+        <div class="teaching-grid" id="teachingContainer">
+          <!-- Renderizado dinámicamente desde data/manual_extra.json -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         7. CHARLAS, CONGRESOS Y VINCULACIÓN CON EL MEDIO
+    ====================================================== -->
+    <section class="section" id="vinculacion">
+      <div class="container">
+        <span class="section-kicker kicker-crimson">PRESENCIA PÚBLICA · DIVULGACIÓN · POLÍTICAS CTCI</span>
+        <h2>Charlas, Congresos y Vinculación con el Medio</h2>
+
+        <div class="vcm-tabs" role="tablist">
+          <button class="vcm-tab active" data-vcm="charlas" role="tab">Charlas y Paneles</button>
+          <button class="vcm-tab" data-vcm="prensa" role="tab">Prensa, Columnas e Informes</button>
+          <button class="vcm-tab" data-vcm="territorio" role="tab">Transferencia Territorial</button>
+        </div>
+
+        <div class="vcm-grid" id="vcmContainer">
+          <!-- Renderizado dinámicamente desde data/manual_extra.json -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         8. REDES COLABORATIVAS Y CONTACTO
+    ====================================================== -->
+    <section class="section section-dark-footer" id="redes">
+      <div class="container">
+        <div class="networks-contact-grid">
+          <div>
+            <span class="section-kicker kicker-emerald">ECOSISTEMA INSTITUCIONAL Y ALIANZAS</span>
+            <h2>Redes Colaborativas</h2>
+            <p class="lead-dark-sm">
+              Trabajo articulado entre universidades chilenas y europeas, asociaciones científicas y medios de comunicación regionales.
+            </p>
+            <div class="partners-grid" id="partnersContainer">
+              <!-- Renderizado dinámicamente desde data/manual_extra.json -->
+            </div>
+          </div>
+
+          <div class="contact-card">
+            <span class="section-kicker kicker-crimson">CONTACTO DIRECTO</span>
+            <h3>Conversemos sobre investigación, prensa o charlas</h3>
+            <ul class="contact-list">
+              <li>
+                <i class="ph ph-buildings"></i>
+                <div>
+                  <strong>Facultad de Comunicación · Universidad de los Andes</strong>
+                  <span>Edificio de Humanidades, Álvaro del Portillo 12.455, Las Condes, Santiago, Chile.</span>
+                </div>
+              </li>
+              <li>
+                <i class="ph ph-envelope-simple"></i>
+                <div>
+                  <strong>Correo institucional</strong>
+                  <span id="contactEmailDisplay">Actualiza tu correo en data/manual_extra.json</span>
+                </div>
+              </li>
+            </ul>
+
+            <div class="social-links-grid">
+              <a href="https://orcid.org/0000-0001-9754-1177" target="_blank" rel="noopener"><i class="ph ph-identification-card"></i> ORCID</a>
+              <a href="https://scholar.google.com/citations?user=F5uwipkAAAAJ&hl=es" target="_blank" rel="noopener"><i class="ph ph-graduation-cap"></i> Google Scholar</a>
+              <a href="https://investigadores.uandes.cl/es/persons/juan-ignacio-mart%C3%ADn-neira/" target="_blank" rel="noopener"><i class="ph ph-bank"></i> Pure UANDES</a>
+              <a href="https://cl.linkedin.com/in/juan-ignacio-martin-neira" target="_blank" rel="noopener"><i class="ph ph-linkedin-logo"></i> LinkedIn</a>
+              <a href="https://www.researchgate.net/profile/Juan-Ignacio-Martin-Neira" target="_blank" rel="noopener"><i class="ph ph-flask"></i> ResearchGate</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="currentYear">2026</span> Dr. Juan Ignacio Martín Neira · PDEC &amp; Comunicación Científica.</p>
+      <p class="footer-tech">Alojado en GitHub Pages · Datos bibliométricos sincronizados con ORCID &amp; OpenAlex.</p>
+    </div>
+  </footer>
+
+  <!-- Toast de confirmación (ej. cita APA copiada) -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/bibliometria.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,266 @@
+{
+  "contacto": {
+    "email": "jmartin@uandes.cl"
+  },
+  "publicaciones_adicionales": [
+    {
+      "title": "Public Television in Europe and Its News on TikTok: Adapting to Young Audiences through Solution Journalism",
+      "year": 2026,
+      "venue": "En: TikTok Journalism: News, media, and journalists in the short video era",
+      "authors": [
+        "Juan Ignacio Martín Neira",
+        "Magdalena Trillo-Domínguez",
+        "María-Dolores Olvera-Lobo"
+      ],
+      "type": "Capítulo de libro",
+      "indexation": "Capítulo de libro",
+      "quartile": "",
+      "citations": 0,
+      "url": "",
+      "keywords": [
+        "TikTok",
+        "Periodismo de Soluciones",
+        "Televisión Pública",
+        "Audiencias Jóvenes"
+      ],
+      "lines": [
+        "Ecosistemas Digitales"
+      ]
+    },
+    {
+      "title": "Periodismo científico: una herramienta necesaria en la sociedad de la desinformación y la inmediatez",
+      "year": 2026,
+      "venue": "7° Informe · Centro de Estudios de la Comunicación (CEC), Universidad de los Andes",
+      "authors": [
+        "Juan Ignacio Martín Neira"
+      ],
+      "type": "Informe",
+      "indexation": "Informe Técnico",
+      "quartile": "",
+      "citations": 0,
+      "url": "",
+      "keywords": [
+        "Periodismo Científico",
+        "Desinformación",
+        "Lenguaje Claro",
+        "Cultura Científica"
+      ],
+      "lines": [
+        "Comunicación Científica"
+      ]
+    },
+    {
+      "title": "Chilesaurus diegosuarezi: divulgación e innovación en la comunicación de hallazgos paleontológicos en Chile",
+      "year": 2026,
+      "venue": "Libro conmemorativo 50 años de ACHIPEC",
+      "authors": [
+        "Juan Ignacio Martín Neira"
+      ],
+      "type": "Capítulo de libro",
+      "indexation": "Capítulo de libro",
+      "quartile": "",
+      "citations": 0,
+      "url": "",
+      "keywords": [
+        "Divulgación Científica",
+        "Paleontología",
+        "Chilesaurus",
+        "Innovación"
+      ],
+      "lines": [
+        "Comunicación Científica"
+      ]
+    },
+    {
+      "title": "Inteligencia artificial generativa y narrativas audiovisuales: análisis de Runway AI en ecosistemas comunicacionales",
+      "year": 2026,
+      "venue": "Capítulo de libro académico (edición 2026)",
+      "authors": [
+        "Juan Ignacio Martín Neira"
+      ],
+      "type": "Capítulo de libro",
+      "indexation": "Capítulo de libro",
+      "quartile": "",
+      "citations": 0,
+      "url": "",
+      "keywords": [
+        "Inteligencia Artificial",
+        "Runway AI",
+        "Ecosistemas Digitales",
+        "Narrativas"
+      ],
+      "lines": [
+        "Ecosistemas Digitales"
+      ]
+    },
+    {
+      "title": "Nota técnica diagnóstica sobre Comunicación y Divulgación de la CTCI en Chile",
+      "year": 2026,
+      "venue": "Mesa Temática CTCI · Actualización Estrategia Nacional de Ciencia, Tecnología, Conocimiento e Innovación",
+      "authors": [
+        "Juan Ignacio Martín Neira",
+        "Mesa Temática CTCI"
+      ],
+      "type": "Informe",
+      "indexation": "Política Pública",
+      "quartile": "",
+      "citations": 0,
+      "url": "",
+      "keywords": [
+        "Política Pública",
+        "CTCI",
+        "Divulgación",
+        "Descentralización"
+      ],
+      "lines": [
+        "Comunicación Científica"
+      ]
+    }
+  ],
+  "proyectos": [
+    {
+      "titulo": "Periodismo Deportivo con enfoque Científico (PDEC) y Prensa Regional",
+      "estado": "En curso",
+      "periodo": "2024 — 2027",
+      "institucion": "Facultad de Comunicación UANDES · Colaboración Región de Coquimbo",
+      "descripcion": "Desarrollo conceptual y operacionalización del PDEC en medios digitales y prensa regional descentralizada (El Día y La Región), analizando cobertura de lesiones, salud deportiva, fuentes expertas y calidad explicativa."
+    },
+    {
+      "titulo": "Cobertura Científica, Médica y Tecnológica en el Mundial FIFA 2026",
+      "estado": "En curso",
+      "periodo": "2026",
+      "institucion": "Estudio comparado internacional",
+      "descripcion": "Análisis de contenido empírico sobre cómo The Athletic, El País, BBC y Las Últimas Noticias abordan la ciencia del deporte, la medicina, la analítica y la tecnología durante la Copa Mundial."
+    },
+    {
+      "titulo": "Videojuegos Educativos Científicos y Alfabetización en Ciencia (Iniciativa RECREO)",
+      "estado": "En curso",
+      "periodo": "2025 — 2026",
+      "institucion": "Investigación en cultura científica y formatos lúdicos",
+      "descripcion": "Estudio sobre el potencial divulgativo de videojuegos científicos chilenos como Protectores de la Ciencia, Kation vs Los G7, Biomechas y Lablox."
+    },
+    {
+      "titulo": "PAR Explora Coquimbo, Revista El Explorador y Ciencia Latente",
+      "estado": "Histórico",
+      "periodo": "2014 — 2021",
+      "institucion": "Proyecto PAR Explora Coquimbo · Región de Coquimbo",
+      "descripcion": "Siete años de liderazgo comunicacional en divulgación científica territorial, edición de la revista digital El Explorador (2016–2021) y conducción del programa de entrevistas Ciencia Latente."
+    }
+  ],
+  "docencia": [
+    {
+      "curso": "Comunicación Deportiva",
+      "nivel": "Pregrado",
+      "institucion": "Facultad de Comunicación · UANDES",
+      "descripcion": "Cobertura periodística contemporánea del deporte, integración del enfoque PDEC, análisis de audiencias, invitados de la industria y producción de piezas con rigor informativo."
+    },
+    {
+      "curso": "Contenidos Digitales, Redes Sociales y Plataformas Interactivas",
+      "nivel": "Pregrado",
+      "institucion": "Facultad de Comunicación · UANDES",
+      "descripcion": "Estrategias editoriales en LinkedIn, TikTok, Instagram y streaming; simulaciones de medios reales, analítica de audiencias y uso ético y transparente de inteligencia artificial."
+    },
+    {
+      "curso": "Cultura y Entorno Digital",
+      "nivel": "Pregrado",
+      "institucion": "Facultad de Comunicación · UANDES",
+      "descripcion": "Transformaciones del ecosistema mediático, desinformación, credibilidad de influenciadores y alfabetización digital con impacto comunitario."
+    },
+    {
+      "curso": "Doctorado en Comunicación & Magíster en Salud Ambiental y Ocupacional",
+      "nivel": "Postgrado",
+      "institucion": "Universidad de los Andes",
+      "descripcion": "Integrante del Comité Académico del Doctorado en Comunicación, dirección de tesis doctoral en comunicación pública de la astronomía y docencia en módulos de comunicación científica."
+    }
+  ],
+  "vinculacion": {
+    "charlas": [
+      {
+        "tipo": "Panel Invitado",
+        "fecha": "Septiembre 2026",
+        "titulo": "Desafíos actuales en Comunicación de la Ciencia y la Salud",
+        "detalle": "Participación como panelista invitado junto a Cecilia Claro Montes y María Fernanda Cerda Diez, abordando rigor informativo y relación con audiencias.",
+        "url": ""
+      },
+      {
+        "tipo": "Moderación Doctoral",
+        "fecha": "Julio 2026",
+        "titulo": "Edición de revistas de Comunicación: Desafíos de la publicación académica en Chile",
+        "detalle": "Moderación del panel del Doctorado en Comunicación UANDES junto a los editores de Cuadernos.info, Revista Comunicación y Medios y Re-Presentaciones.",
+        "url": ""
+      },
+      {
+        "tipo": "Congreso Nacional",
+        "fecha": "2026",
+        "titulo": "I Congreso Nacional de Comunicación Regional (ULS) y encuentros INCOM",
+        "detalle": "Presentación de resultados sobre cobertura de salud y lesiones deportivas en prensa regional y propuestas de fortalecimiento del periodismo científico descentralizado.",
+        "url": ""
+      }
+    ],
+    "prensa": [
+      {
+        "tipo": "Política Pública",
+        "fecha": "Octubre 2026",
+        "titulo": "Mesa Temática 'Comunicación y Divulgación de la CTCI'",
+        "detalle": "Participación como experto invitado en el proceso de actualización 2026 de la Estrategia Nacional de Ciencia, Tecnología, Conocimiento e Innovación de Chile.",
+        "url": ""
+      },
+      {
+        "tipo": "Informe de Estudio",
+        "fecha": "Octubre 2026",
+        "titulo": "7° Informe CEC UANDES: Periodismo científico frente a la desinformación",
+        "detalle": "Análisis de herramientas periodísticas, verificación y lenguaje claro para fortalecer la confianza pública en la ciencia.",
+        "url": ""
+      },
+      {
+        "tipo": "Columna de Opinión",
+        "fecha": "2026",
+        "titulo": "Columna sobre divulgación científica y Chilesaurus diegosuarezi",
+        "detalle": "Publicación en El Mercurio (ampliada luego al volumen conmemorativo de los 50 años de ACHIPEC) sobre el valor cultural de comunicar ciencia hecha en Chile.",
+        "url": ""
+      }
+    ],
+    "territorio": [
+      {
+        "tipo": "Alianza de Medios",
+        "fecha": "2026",
+        "titulo": "Vinculación con red MiVoz y medios de la Región de Coquimbo",
+        "detalle": "Iniciativas colaborativas con diarios regionales (El Día, La Región y red MiVoz) para potenciar el periodismo científico y deportivo descentralizado.",
+        "url": ""
+      },
+      {
+        "tipo": "Alfabetización Digital",
+        "fecha": "2025 — 2026",
+        "titulo": "Talleres de alfabetización digital y mediática para personas mayores",
+        "detalle": "Experiencias de aprendizaje-servicio con estudiantes de periodismo para fortalecer habilidades críticas frente a la desinformación en entornos digitales.",
+        "url": ""
+      }
+    ]
+  },
+  "redes_colaborativas": [
+    {
+      "nombre": "Universidad de los Andes (FCOM & CEC)",
+      "rol": "Afiliación académica principal · Comité Académico Doctorado"
+    },
+    {
+      "nombre": "Universidad de Granada (España)",
+      "rol": "Alma mater doctoral y coautorías internacionales en ecosistemas digitales"
+    },
+    {
+      "nombre": "INCOM Chile",
+      "rol": "Investigador miembro · Organización y proyección de congresos"
+    },
+    {
+      "nombre": "ACHIPEC",
+      "rol": "Vinculación en periodismo científico y volumen conmemorativo 50 años"
+    },
+    {
+      "nombre": "Universidad de La Serena",
+      "rol": "Colaboración académica y divulgación regional en Coquimbo"
+    },
+    {
+      "nombre": "Red MiVoz · El Día · La Región",
+      "rol": "Alianzas territoriales y estudios de prensa regional y PDEC"
+    }
+  ]
+}
