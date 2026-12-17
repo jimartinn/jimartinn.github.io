@@ -27,7 +27,7 @@ QUARTILES_PATH = DATA_DIR / "cuartiles_revistas.json"
 
 HEADERS_JSON = {
     "Accept": "application/json",
-    "User-Agent": "AcademicPortfolioBot/1.0 (https://github.com; mailto:jmartin@uandes.cl)"
+    "User-Agent": "AcademicPortfolioBot/1.0 (https://github.com; mailto:jimartinn@uandes.cl)"
 }
 
 TYPE_MAP = {
