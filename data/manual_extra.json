@@ -29,7 +29,7 @@
     },
     {
       "title": "Periodismo científico: una herramienta necesaria en la sociedad de la desinformación y la inmediatez",
-      "year": 2026,
+      "year": 2025,
       "venue": "7° Informe · Centro de Estudios de la Comunicación (CEC), Universidad de los Andes",
       "authors": [
         "Juan Ignacio Martín Neira"
@@ -95,7 +95,7 @@
     },
     {
       "title": "Nota técnica diagnóstica sobre Comunicación y Divulgación de la CTCI en Chile",
-      "year": 2026,
+      "year": 2025,
       "venue": "Mesa Temática CTCI · Actualización Estrategia Nacional de Ciencia, Tecnología, Conocimiento e Innovación",
       "authors": [
         "Juan Ignacio Martín Neira",
@@ -133,13 +133,6 @@
       "descripcion": "Análisis de contenido empírico sobre cómo The Athletic, El País, BBC y Las Últimas Noticias abordan la ciencia del deporte, la medicina, la analítica y la tecnología durante la Copa Mundial."
     },
     {
-      "titulo": "Videojuegos Educativos Científicos y Alfabetización en Ciencia (Iniciativa RECREO)",
-      "estado": "En curso",
-      "periodo": "2025 — 2026",
-      "institucion": "Investigación en cultura científica y formatos lúdicos",
-      "descripcion": "Estudio sobre el potencial divulgativo de videojuegos científicos chilenos como Protectores de la Ciencia, Kation vs Los G7, Biomechas y Lablox."
-    },
-    {
       "titulo": "PAR Explora Coquimbo, Revista El Explorador y Ciencia Latente",
       "estado": "Histórico",
       "periodo": "2014 — 2021",
@@ -155,7 +148,7 @@
       "descripcion": "Cobertura periodística contemporánea del deporte, integración del enfoque PDEC, análisis de audiencias, invitados de la industria y producción de piezas con rigor informativo."
     },
     {
-      "curso": "Contenidos Digitales, Redes Sociales y Plataformas Interactivas",
+      "curso": "Taller de Contenidos Digitales y Redes Sociales",
       "nivel": "Pregrado",
       "institucion": "Facultad de Comunicación · UANDES",
       "descripcion": "Estrategias editoriales en LinkedIn, TikTok, Instagram y streaming; simulaciones de medios reales, analítica de audiencias y uso ético y transparente de inteligencia artificial."
@@ -167,7 +160,7 @@
       "descripcion": "Transformaciones del ecosistema mediático, desinformación, credibilidad de influenciadores y alfabetización digital con impacto comunitario."
     },
     {
-      "curso": "Doctorado en Comunicación & Magíster en Salud Ambiental y Ocupacional",
+      "curso": "Doctorado en Comunicación",
       "nivel": "Postgrado",
       "institucion": "Universidad de los Andes",
       "descripcion": "Integrante del Comité Académico del Doctorado en Comunicación, dirección de tesis doctoral en comunicación pública de la astronomía y docencia en módulos de comunicación científica."
@@ -202,12 +195,12 @@
         "tipo": "Política Pública",
         "fecha": "Octubre 2026",
         "titulo": "Mesa Temática 'Comunicación y Divulgación de la CTCI'",
-        "detalle": "Participación como experto invitado en el proceso de actualización 2026 de la Estrategia Nacional de Ciencia, Tecnología, Conocimiento e Innovación de Chile.",
+        "detalle": "Participación como invitado en el proceso de actualización 2026 de la Estrategia Nacional de Ciencia, Tecnología, Conocimiento e Innovación de Chile.",
         "url": ""
       },
       {
         "tipo": "Informe de Estudio",
-        "fecha": "Octubre 2026",
+        "fecha": "Octubre 2025",
         "titulo": "7° Informe CEC UANDES: Periodismo científico frente a la desinformación",
         "detalle": "Análisis de herramientas periodísticas, verificación y lenguaje claro para fortalecer la confianza pública en la ciencia.",
         "url": ""
@@ -239,7 +232,7 @@
   },
   "redes_colaborativas": [
     {
-      "nombre": "Universidad de los Andes (FCOM & CEC)",
+      "nombre": "Universidad de los Andes (FCOM)",
       "rol": "Afiliación académica principal · Comité Académico Doctorado"
     },
     {
@@ -254,11 +247,7 @@
       "nombre": "ACHIPEC",
       "rol": "Vinculación en periodismo científico y volumen conmemorativo 50 años"
     },
-    {
-      "nombre": "Universidad de La Serena",
-      "rol": "Colaboración académica y divulgación regional en Coquimbo"
-    },
-    {
+    {   
       "nombre": "Red MiVoz · El Día · La Región",
       "rol": "Alianzas territoriales y estudios de prensa regional y PDEC"
     }
