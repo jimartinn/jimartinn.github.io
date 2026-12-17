@@ -1,13 +1,475 @@
 {
-  "needs_initial_sync": true,
-  "updated_at": "2026-12-16T00:00:00Z",
-  "source_label": "Pendiente de primera sincronización",
+  "needs_initial_sync": false,
+  "updated_at": "2026-12-17T01:08:55.191717+00:00",
+  "source_label": "Auto-actualizado · ORCID",
   "orcid": "0000-0001-9754-1177",
   "author_summary": {
-    "works_count": 0,
+    "works_count": 25,
     "cited_by_count": 0,
-    "h_index": 0,
-    "i10_index": 0
+    "h_index": null,
+    "i10_index": null
   },
-  "publications": []
+  "publications": [
+    {
+      "title": "Del mito de la \"Generación Dorada\" a la crisis actual:",
+      "year": 2026,
+      "venue": "Intersecciones en Comunicación",
+      "authors": [
+        "Juan Ignacio Martín Neira"
+      ],
+      "citations": 0,
+      "type": "Artículo",
+      "indexation": "ORCID",
+      "quartile": "",
+      "url": "https://doi.org/10.51385/mkqxat38",
+      "keywords": [],
+      "lines": [
+        "Comunicación Científica"
+      ],
+      "source": "ORCID"
+    },
+    {
+      "title": "La construcción emocional del discurso político en Instagram: una aproximación lexicométrica",
+      "year": 2026,
+      "venue": "Contratexto",
+      "authors": [
+        "Juan Ignacio Martín Neira"
+      ],
+      "citations": 0,
+      "type": "Artículo",
+      "indexation": "ORCID",
+      "quartile": "",
+      "url": "https://doi.org/10.26439/contratexto2026.n46.8566",
+      "keywords": [],
+      "lines": [
+        "Ecosistemas Digitales"
+      ],
+      "source": "ORCID"
+    },
+    {
+      "title": "From spectacle to prevention: a structured review of the literature on the media construction of health in sports",
+      "year": 2026,
+      "venue": "Observatorio (OBS*)",
+      "authors": [
+        "Juan Ignacio Martín Neira"
+      ],
+      "citations": 0,
+      "type": "Artículo",
+      "indexation": "ORCID",
+      "quartile": "",
+      "url": "https://doi.org/10.15847/OBS20262812",
+      "keywords": [],
+      "lines": [
+        "PDEC",
+        "Comunicación Científica",
+        "Ecosistemas Digitales"
+      ],
+      "source": "ORCID"
+    },
+    {
+      "title": "La ciencia en la agenda deportiva: coberturas periodísticas emergentes en los Panamericanos Santiago 2023",
+      "year": 2026,
+      "venue": "SciComm Report",
+      "authors": [
+        "Juan Ignacio Martín Neira"
+      ],
+      "citations": 0,
+      "type": "Artículo",
+      "indexation": "ORCID",
+      "quartile": "",
+      "url": "https://doi.org/10.32457/scr.v6.3621",
+      "keywords": [],
+      "lines": [
+        "PDEC",
+        "Comunicación Científica"
+      ],
+      "source": "ORCID"
+    },
+    {
+      "title": "Generative AI and migration narratives: algorithmic bias and discursive patterns in African migration to Spain",
+      "year": 2026,
+      "venue": "Frontiers in Communication",
+      "authors": [
+        "Juan Ignacio Martín Neira"
+      ],
+      "citations": 0,
+      "type": "Artículo",
+      "indexation": "ORCID",
+      "quartile": "",
+      "url": "https://doi.org/10.3389/fcomm.2026.1829451",
+      "keywords": [],
+      "lines": [
+        "Comunicación Científica"
+      ],
+      "source": "ORCID"
+    },
+    {
+      "title": "Dinámicas algorítmicas y resistencia juvenil ante el racismo en redes sociales",
+      "year": 2026,
+      "venue": "Revista ICONO 14. Revista científica de Comunicación y Tecnologías emergentes",
+      "authors": [
+        "Juan Ignacio Martín Neira"
+      ],
+      "citations": 0,
+      "type": "Artículo",
+      "indexation": "ORCID",
+      "quartile": "",
+      "url": "https://doi.org/10.7195/ri14.v24i1.2331",
+      "keywords": [],
+      "lines": [
+        "Ecosistemas Digitales"
+      ],
+      "source": "ORCID"
+    },
+    {
+      "title": "Dr. Google vs. Dr. ChatGPT in Online Health Self-Consultation: A Scoping Review of Accuracy, Bias, and Actionability (2023–2025)",
+      "year": 2026,
+      "venue": "Informatics",
+      "authors": [
+        "Juan Ignacio Martín Neira"
+      ],
+      "citations": 0,
+      "type": "Artículo",
+      "indexation": "ORCID",
+      "quartile": "",
+      "url": "https://doi.org/10.3390/informatics13030041",
+      "keywords": [],
+      "lines": [
+        "Comunicación Científica"
+      ],
+      "source": "ORCID"
+    },
+    {
+      "title": "TikTok como plataforma de comunicación científica: técnicas y estilos que utilizan en esta red social los medios de comunicación tradicionales de España y Chile",
+      "year": 2025,
+      "venue": "Anàlisi",
+      "authors": [
+        "Juan Ignacio Martín Neira"
+      ],
+      "citations": 0,
+      "type": "Artículo",
+      "indexation": "ORCID",
+      "quartile": "",
+      "url": "https://doi.org/10.5565/rev/analisi.3798",
+      "keywords": [],
+      "lines": [
+        "Ecosistemas Digitales"
+      ],
+      "source": "ORCID"
+    },
+    {
+      "title": "Del #Parati” al voto: estrategias expresivas e informativasde candidatos presidenciales Latinoamericanos en TikTok",
+      "year": 2025,
+      "venue": "Desde el Sur",
+      "authors": [
+        "Juan Ignacio Martín Neira"
+      ],
+      "citations": 0,
+      "type": "Artículo",
+      "indexation": "ORCID",
+      "quartile": "",
+      "url": "https://doi.org/10.21142/DES-1704-2025-0087",
+      "keywords": [],
+      "lines": [
+        "Ecosistemas Digitales"
+      ],
+      "source": "ORCID"
+    },
+    {
+      "title": "Ensanchando la agenda temática del periodismo deportivo: análisis de las noticias con enfoque científico en la cobertura de los Juegos Olímpicos de París",
+      "year": 2025,
+      "venue": "Obra digital",
+      "authors": [
+        "Juan Ignacio Martín Neira"
+      ],
+      "citations": 0,
+      "type": "Artículo",
+      "indexation": "ORCID",
+      "quartile": "",
+      "url": "https://doi.org/10.25029/od.2025.460.28",
+      "keywords": [],
+      "lines": [
+        "PDEC"
+      ],
+      "source": "ORCID"
+    },
+    {
+      "title": "Narrativas Visuales en TikTok",
+      "year": 2025,
+      "venue": "VISUAL REVIEW. International Visual Culture Review / Revista Internacional de Cultura Visual",
+      "authors": [
+        "Juan Ignacio Martín Neira"
+      ],
+      "citations": 0,
+      "type": "Artículo",
+      "indexation": "ORCID",
+      "quartile": "",
+      "url": "https://doi.org/10.62161/revvisual.v17.5757",
+      "keywords": [],
+      "lines": [
+        "Ecosistemas Digitales"
+      ],
+      "source": "ORCID"
+    },
+    {
+      "title": "Periodismo deportivo con enfoque científico: un estudio de caso a partir de la experiencia del diario LUN de Chile",
+      "year": 2024,
+      "venue": "Estudios sobre el Mensaje Periodístico",
+      "authors": [
+        "Juan Ignacio Martín Neira"
+      ],
+      "citations": 0,
+      "type": "Artículo",
+      "indexation": "Web of Science (WoS) / Scopus",
+      "quartile": "Q2",
+      "url": "https://doi.org/10.5209/emp.95981",
+      "keywords": [],
+      "lines": [
+        "PDEC"
+      ],
+      "source": "ORCID"
+    },
+    {
+      "title": "Instagram como Medio Informativo y de Sensibilización sobre los Menores Migrantes",
+      "year": 2024,
+      "venue": "VISUAL REVIEW. International Visual Culture Review / Revista Internacional de Cultura Visual",
+      "authors": [
+        "Juan Ignacio Martín Neira"
+      ],
+      "citations": 0,
+      "type": "Artículo",
+      "indexation": "ORCID",
+      "quartile": "",
+      "url": "https://doi.org/10.62161/revvisual.v16.5295",
+      "keywords": [],
+      "lines": [
+        "Ecosistemas Digitales"
+      ],
+      "source": "ORCID"
+    },
+    {
+      "title": "Science journalism in the current digital ecosystem: challenges and alerts from the perspective of Chilean professionals,El periodismo científico en el actual ecosistema digital: retos y alertas desde la perspectiva de los profesionales chilenos",
+      "year": 2024,
+      "venue": "Revista Mediterranea De Comunicacion",
+      "authors": [
+        "Juan Ignacio Martín Neira"
+      ],
+      "citations": 0,
+      "type": "Artículo",
+      "indexation": "ORCID",
+      "quartile": "",
+      "url": "https://doi.org/10.14198/MEDCOM.25346",
+      "keywords": [],
+      "lines": [
+        "Comunicación Científica",
+        "Ecosistemas Digitales"
+      ],
+      "source": "ORCID"
+    },
+    {
+      "title": "Evaluating the Effectiveness and Opinions of School Children in North Chile on an Alternative Audiovisual or Text Report for Communicating Science",
+      "year": 2023,
+      "venue": "Asia-Pacific Journal of Educational Management Research",
+      "authors": [
+        "Juan Ignacio Martín Neira"
+      ],
+      "citations": 0,
+      "type": "Artículo",
+      "indexation": "ORCID",
+      "quartile": "",
+      "url": "https://doi.org/10.21742/ajemr.2023.8.1.05",
+      "keywords": [],
+      "lines": [
+        "Comunicación Científica"
+      ],
+      "source": "ORCID"
+    },
+    {
+      "title": "De la televisión a TikTok: Nuevos formatos audiovisuales para comunicar ciencia",
+      "year": 2023,
+      "venue": "Comunicación y Sociedad",
+      "authors": [
+        "Juan Ignacio Martín Neira"
+      ],
+      "citations": 0,
+      "type": "Artículo",
+      "indexation": "Scopus",
+      "quartile": "Q2",
+      "url": "https://doi.org/10.32870/cys.v2023.8441",
+      "keywords": [],
+      "lines": [
+        "Comunicación Científica",
+        "Ecosistemas Digitales"
+      ],
+      "source": "ORCID"
+    },
+    {
+      "title": "Las redes sociales como vehículo del periodismo científico: 'Scoping Review'",
+      "year": 2023,
+      "venue": "index.comunicación",
+      "authors": [
+        "Juan Ignacio Martín Neira"
+      ],
+      "citations": 0,
+      "type": "Artículo",
+      "indexation": "ORCID",
+      "quartile": "",
+      "url": "https://doi.org/10.33732/ixc/13/01Lasred",
+      "keywords": [],
+      "lines": [
+        "Ecosistemas Digitales"
+      ],
+      "source": "ORCID"
+    },
+    {
+      "title": "Ibero-American journalism in the face of scientific disinformation: Fact-checkers’ initiatives on the social network Instagram,Periodismo iberoamericano ante la desinformación científica: experiencias de fact-checkers desde la red social Instagram",
+      "year": 2023,
+      "venue": "Profesional De La Informacion",
+      "authors": [
+        "Juan Ignacio Martín Neira"
+      ],
+      "citations": 0,
+      "type": "Artículo",
+      "indexation": "ORCID",
+      "quartile": "",
+      "url": "https://doi.org/10.3145/epi.2023.sep.03",
+      "keywords": [],
+      "lines": [
+        "Comunicación Científica",
+        "Ecosistemas Digitales"
+      ],
+      "source": "ORCID"
+    },
+    {
+      "title": "Science journalism against disinformation: decalogue of good practices in the digital and transmedia environment,O jornalismo científico face à desinformação: um decálogo de boas práticas no ambiente digital e transmedia,El periodismo científico ante la desinformación: decálogo de buenas prácticas en el entorno digital y transmedia",
+      "year": 2023,
+      "venue": "Icono14",
+      "authors": [
+        "Juan Ignacio Martín Neira"
+      ],
+      "citations": 0,
+      "type": "Artículo",
+      "indexation": "ORCID",
+      "quartile": "",
+      "url": "https://doi.org/10.7195/ri14.v21i1.1949",
+      "keywords": [],
+      "lines": [
+        "Comunicación Científica",
+        "Ecosistemas Digitales"
+      ],
+      "source": "ORCID"
+    },
+    {
+      "title": "Scientific communication after the COVID-19 crisis: TikTok publishing strategies on the transmedia board,Comunicación científica tras la crisis del COVID-19: estrategias de publicación en TikTok en el tablero transmedia",
+      "year": 2023,
+      "venue": "Revista Latina De Comunicacion Social",
+      "authors": [
+        "Juan Ignacio Martín Neira"
+      ],
+      "citations": 0,
+      "type": "Artículo",
+      "indexation": "ORCID",
+      "quartile": "",
+      "url": "https://doi.org/10.4185/rlcs-2023-1841",
+      "keywords": [],
+      "lines": [
+        "Comunicación Científica",
+        "Ecosistemas Digitales"
+      ],
+      "source": "ORCID"
+    },
+    {
+      "title": "Las voces que hablan en el periodismo científico: tipo de fuentes y temáticas que se presentan en la prensa escrita chilena",
+      "year": 2022,
+      "venue": "Journal of Science Communication América Latina",
+      "authors": [
+        "Juan Ignacio Martín Neira"
+      ],
+      "citations": 0,
+      "type": "Artículo",
+      "indexation": "Scopus",
+      "quartile": "Q2",
+      "url": "https://doi.org/10.22323/3.05020204",
+      "keywords": [],
+      "lines": [
+        "Comunicación Científica"
+      ],
+      "source": "ORCID"
+    },
+    {
+      "title": "La divulgación científica en Instagram: usos y estrategias desde la praxis chilena",
+      "year": 2022,
+      "venue": "Cuadernos.info",
+      "authors": [
+        "Juan Ignacio Martín Neira"
+      ],
+      "citations": 0,
+      "type": "Artículo",
+      "indexation": "Scopus",
+      "quartile": "Q2",
+      "url": "https://doi.org/10.7764/cdi.53.42515",
+      "keywords": [],
+      "lines": [
+        "Comunicación Científica",
+        "Ecosistemas Digitales"
+      ],
+      "source": "ORCID"
+    },
+    {
+      "title": "La divulgación de las noticias científicas en la prensa chilena: análisis de publicaciones digitales e impresas sobre el coronavirus",
+      "year": 2022,
+      "venue": "Comunicación y pluralidad en un contexto divergente",
+      "authors": [
+        "Juan Ignacio Martín Neira"
+      ],
+      "citations": 0,
+      "type": "Capítulo de libro",
+      "indexation": "ORCID",
+      "quartile": "",
+      "url": "https://www.dykinson.com/libros/comunicacion-y-pluralidad-en-un-contexto-divergente/9788413779232/",
+      "keywords": [],
+      "lines": [
+        "Comunicación Científica",
+        "Ecosistemas Digitales"
+      ],
+      "source": "ORCID"
+    },
+    {
+      "title": "Digital Journalism and Transmedia Narratives in the Communication of Science",
+      "year": 2022,
+      "venue": "Registro ORCID",
+      "authors": [
+        "Juan Ignacio Martín Neira"
+      ],
+      "citations": 0,
+      "type": "Capítulo de libro",
+      "indexation": "ORCID",
+      "quartile": "",
+      "url": "https://doi.org/10.4018/978-1-7998-9764-4.ch024",
+      "keywords": [],
+      "lines": [
+        "Comunicación Científica",
+        "Ecosistemas Digitales"
+      ],
+      "source": "ORCID"
+    },
+    {
+      "title": "COMUNICANDO RESULTADOS DE INVESTIGACIÓN Guía de comunicación científica escolar",
+      "year": 2019,
+      "venue": "Registro ORCID",
+      "authors": [
+        "Juan Ignacio Martín Neira"
+      ],
+      "citations": 0,
+      "type": "Artículo",
+      "indexation": "ORCID",
+      "quartile": "",
+      "url": "",
+      "keywords": [],
+      "lines": [
+        "Comunicación Científica"
+      ],
+      "source": "ORCID"
+    }
+  ]
 }
