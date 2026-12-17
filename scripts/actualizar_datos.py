@@ -1,10 +1,8 @@
 #!/usr/bin/env python3
 """
-Motor automático centrado en Scopus como fuente maestra de publicaciones y citas.
-Usa la API de Scopus (vía SCOPUS_API_KEY en GitHub Secrets) para obtener el listado
-oficial y el conteo real de citas (citedby-count). Opcionalmente enriquece solo la
-lista completa de coautores y palabras clave vía OpenAlex (por DOI) sin alterar citas
-ni agregar documentos fuera de Scopus.
+Motor automático conectado a Google Scholar (vía SerpApi Free Plan).
+Obtiene publicaciones, citas reales por documento, citas totales, índice h,
+índice i10 y coautores directamente desde tu perfil de Google Scholar.
 """
 
 import json
@@ -15,41 +13,23 @@ from datetime import datetime, timezone
 from pathlib import Path
 import requests
 
-ORCID_ID = os.getenv("ORCID_ID", "0000-0001-9754-1177").strip()
-SCOPUS_API_KEY = os.getenv("SCOPUS_API_KEY", "").strip()
-SCOPUS_INSTTOKEN = os.getenv("SCOPUS_INSTTOKEN", "").strip()
-SCOPUS_AUTHOR_ID = os.getenv("SCOPUS_AUTHOR_ID", "").strip()
+SCHOLAR_AUTHOR_ID = os.getenv("SCHOLAR_AUTHOR_ID", "F5uwipkAAAAJ").strip()
+SERPAPI_KEY = os.getenv("SERPAPI_KEY", "").strip()
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
 OUTPUT_PATH = DATA_DIR / "publicaciones_auto.json"
 QUARTILES_PATH = DATA_DIR / "cuartiles_revistas.json"
 
-HEADERS_BASE = {
-    "Accept": "application/json",
-    "User-Agent": "AcademicPortfolioBot/2.0 (https://github.com)"
-}
-
-SUBTYPE_MAP = {
-    "Article": "Artículo",
-    "Review": "Artículo",
-    "Book Chapter": "Capítulo de libro",
-    "Book": "Libro",
-    "Conference Paper": "Ponencia",
-    "Editorial": "Editorial",
-    "Note": "Nota",
-    "Letter": "Carta",
-}
-
 
 def clean_self_name(name: str) -> str:
     if not name:
         return name
-    return re.sub(r"Mart[íi]n", "Martin", name, flags=re.IGNORECASE)
+    return name.replace("Martín", "Martin").replace("MARTÍN", "MARTIN")
 
 
-def classify_lines(title: str, keywords: list[str]) -> list[str]:
-    blob = f"{title} {' '.join(keywords)}".lower()
+def classify_lines(title: str, venue: str = "") -> list[str]:
+    blob = f"{title} {venue}".lower()
     lines = []
     if re.search(r"(deport|sport|fútbol|futbol|football|lesion|injur|atlet|olymp|mundial|world cup|roja|pdec|coquimbo|serena|soccer)", blob):
         lines.append("PDEC")
@@ -58,6 +38,17 @@ def classify_lines(title: str, keywords: list[str]) -> list[str]:
     if re.search(r"(tiktok|instagram|red|social media|digital|streaming|videojueg|game|inteligencia artificial|runway|televisi|plataform|audience|audiencia)", blob):
         lines.append("Ecosistemas Digitales")
     return lines or ["Comunicación Científica"]
+
+
+def infer_type(venue: str, title: str) -> str:
+    blob = f"{venue} {title}".lower()
+    if any(k in blob for k in ["informe", "report", "nota técnica", "policy", "estrategia nacional"]):
+        return "Informe"
+    if any(k in blob for k in ["capítulo", "chapter", "en:", "handbook", "editorial", "springer", "routledge", "tirant", "libro"]):
+        return "Capítulo de libro"
+    if any(k in blob for k in ["congreso", "conference", "proceedings", "actas", "simposio"]):
+        return "Ponencia"
+    return "Artículo"
 
 
 def load_quartiles() -> dict:
@@ -72,90 +63,75 @@ def lookup_quartile(venue: str, quartiles: dict) -> dict:
     v_low = venue.lower().strip()
     for name, meta in quartiles.items():
         n_low = name.lower().strip()
-        if n_low in v_low or v_low in n_low:
+        if n_low in v_low:
             return meta
     return {}
 
 
-def enrich_metadata_from_openalex(doi: str) -> tuple[list[str], list[str]]:
-    """Obtiene solo coautores y palabras clave por DOI sin tocar citas ni agregar papers."""
-    if not doi:
-        return [], []
-    clean_doi = doi.replace("https://doi.org/", "").replace("http://doi.org/", "").strip()
-    url = f"https://api.openalex.org/works/https://doi.org/{clean_doi}"
-    try:
-        r = requests.get(url, headers=HEADERS_BASE, timeout=15)
-        if r.status_code != 200:
-            return [], []
-        w = r.json()
-        authors = [
-            clean_self_name(a.get("author", {}).get("display_name", ""))
-            for a in (w.get("authorships") or [])
-            if a.get("author", {}).get("display_name")
-        ]
-        raw_topics = w.get("topics") or w.get("concepts") or []
-        keywords = [t.get("display_name") for t in raw_topics[:6] if t.get("display_name")]
-        return authors, keywords
-    except Exception:
-        return [], []
+def parse_authors(authors_str: str) -> list[str]:
+    if not authors_str:
+        return ["Juan Ignacio Martin Neira"]
+    parts = [clean_self_name(a.strip()) for a in authors_str.split(",")]
+    clean = [a for a in parts if a and a != "..." and a != "…"]
+    return clean or ["Juan Ignacio Martin Neira"]
 
 
-def fetch_scopus_all(quartiles: dict) -> list[dict]:
-    if not SCOPUS_API_KEY:
-        print("ERROR: Falta el secreto SCOPUS_API_KEY en GitHub Settings -> Secrets -> Actions.")
+def fetch_google_scholar(quartiles: dict) -> tuple[dict, list[dict]]:
+    if not SERPAPI_KEY:
+        print("ERROR: Falta el secreto SERPAPI_KEY en GitHub Settings -> Secrets -> Actions.")
         sys.exit(1)
 
-    query = f"AU-ID({SCOPUS_AUTHOR_ID})" if SCOPUS_AUTHOR_ID else f"ORCID({ORCID_ID})"
-    url = "https://api.elsevier.com/content/search/scopus"
-    headers = {**HEADERS_BASE, "X-ELS-APIKey": SCOPUS_API_KEY}
-    if SCOPUS_INSTTOKEN:
-        headers["X-ELS-Insttoken"] = SCOPUS_INSTTOKEN
+    next_url = "https://serpapi.com/search.json"
+    params = {
+        "engine": "google_scholar_author",
+        "author_id": SCHOLAR_AUTHOR_ID,
+        "hl": "es",
+        "num": "100",
+        "sort": "pubdate",
+        "api_key": SERPAPI_KEY,
+    }
 
     pubs = []
-    start = 0
-    page_size = 25
+    author_summary = {}
+    first_page = True
 
-    while True:
-        params = {
-            "query": query,
-            "view": "STANDARD",
-            "count": page_size,
-            "start": start,
-            "sort": "-coverDate",
-        }
-        r = requests.get(url, params=params, headers=headers, timeout=30)
+    while next_url:
+        req_params = params if first_page else {"api_key": SERPAPI_KEY}
+        r = requests.get(next_url, params=req_params, timeout=30)
         if r.status_code != 200:
-            print(f"ERROR Scopus HTTP {r.status_code}: {r.text[:400]}")
+            print(f"ERROR SerpApi HTTP {r.status_code}: {r.text[:400]}")
             sys.exit(1)
 
-        data = r.json().get("search-results", {})
-        total_results = int(data.get("opensearch:totalResults") or 0)
-        entries = data.get("entry") or []
+        data = r.json()
+        if data.get("error"):
+            print(f"ERROR SerpApi: {data['error']}")
+            sys.exit(1)
 
-        for e in entries:
-            if e.get("error") or not e.get("dc:title"):
+        if first_page:
+            table = (data.get("cited_by") or {}).get("table") or []
+            for row in table:
+                if "citations" in row:
+                    author_summary["cited_by_count"] = int(row["citations"].get("all") or 0)
+                elif "h_index" in row:
+                    author_summary["h_index"] = int(row["h_index"].get("all") or 0)
+                elif "i10_index" in row:
+                    author_summary["i10_index"] = int(row["i10_index"].get("all") or 0)
+
+        for art in data.get("articles") or []:
+            title = (art.get("title") or "").strip()
+            if not title:
                 continue
 
-            title = e.get("dc:title").strip()
-            cover_date = e.get("prism:coverDate") or ""
-            year = int(cover_date[:4]) if cover_date[:4].isdigit() else None
-            venue = (e.get("prism:publicationName") or "Scopus").strip()
-            doi = (e.get("prism:doi") or "").strip()
-            doi_url = f"https://doi.org/{doi}" if doi else ""
-            if not doi_url:
-                for lnk in (e.get("link") or []):
-                    if lnk.get("@ref") == "scopus" and lnk.get("@href"):
-                        doi_url = lnk["@href"]
-                        break
+            year_raw = str(art.get("year") or "").strip()
+            year = int(year_raw) if year_raw.isdigit() else None
+            venue = (art.get("publication") or "Google Scholar").strip()
+            cites_val = (art.get("cited_by") or {}).get("value")
+            cites = int(cites_val) if str(cites_val).isdigit() else 0
+            link = (art.get("link") or "").strip()
+            authors = parse_authors(art.get("authors") or "")
 
-            cites = int(e.get("citedby-count") or 0)
-            subtype = e.get("subtypeDescription") or "Article"
-            pub_type = SUBTYPE_MAP.get(subtype, "Artículo")
+            pub_type = infer_type(venue, title)
             q_info = lookup_quartile(venue, quartiles)
-
-            first_author = clean_self_name(e.get("dc:creator") or "Juan Ignacio Martin Neira")
-            enriched_authors, enriched_keywords = enrich_metadata_from_openalex(doi)
-            authors = enriched_authors if enriched_authors else [first_author]
 
             pubs.append({
                 "title": title,
@@ -164,56 +140,45 @@ def fetch_scopus_all(quartiles: dict) -> list[dict]:
                 "authors": authors,
                 "citations": cites,
                 "type": pub_type,
-                "indexation": q_info.get("indexation") or "Scopus",
+                "indexation": q_info.get("indexation") or ("Google Scholar" if pub_type == "Artículo" else pub_type),
                 "quartile": q_info.get("quartile", ""),
-                "url": doi_url,
-                "keywords": enriched_keywords,
-                "lines": classify_lines(title, enriched_keywords),
-                "source": "Scopus",
+                "url": link,
+                "keywords": [],
+                "lines": classify_lines(title, venue),
+                "source": "Google Scholar",
             })
 
-        start += page_size
-        if start >= total_results or not entries:
-            break
+        first_page = False
+        next_url = (data.get("serpapi_pagination") or {}).get("next")
 
-    return sorted(pubs, key=lambda x: (x.get("year") or 0, x.get("citations") or 0), reverse=True)
+    pubs.sort(key=lambda x: (x.get("year") or 0, x.get("citations") or 0), reverse=True)
+    author_summary["works_count"] = len(pubs)
+    if "cited_by_count" not in author_summary:
+        author_summary["cited_by_count"] = sum(p["citations"] for p in pubs)
 
-
-def compute_indices(pubs: list[dict]) -> tuple[int, int]:
-    cites = sorted((int(p.get("citations") or 0) for p in pubs), reverse=True)
-    h_index = sum(1 for i, c in enumerate(cites, start=1) if c >= i)
-    i10_index = sum(1 for c in cites if c >= 10)
-    return h_index, i10_index
+    return author_summary, pubs
 
 
 def main() -> None:
     quartiles = load_quartiles()
-    pubs = fetch_scopus_all(quartiles)
+    summary, pubs = fetch_google_scholar(quartiles)
 
     if not pubs:
-        print("AVISO: Scopus devolvió 0 documentos para esta consulta. Verifica que tu ORCID esté vinculado en Scopus.")
+        print("AVISO: Google Scholar devolvió 0 publicaciones para este author_id.")
         sys.exit(1)
-
-    h_index, i10_index = compute_indices(pubs)
-    total_cites = sum(int(p.get("citations") or 0) for p in pubs)
 
     payload = {
         "needs_initial_sync": False,
         "updated_at": datetime.now(timezone.utc).isoformat(),
-        "source_label": "Auto-actualizado · Scopus",
-        "orcid": ORCID_ID,
-        "author_summary": {
-            "works_count": len(pubs),
-            "cited_by_count": total_cites,
-            "h_index": h_index,
-            "i10_index": i10_index,
-        },
+        "source_label": "Auto-actualizado · Google Scholar",
+        "scholar_author_id": SCHOLAR_AUTHOR_ID,
+        "author_summary": summary,
         "publications": pubs,
     }
 
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     OUTPUT_PATH.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"OK Scopus: {len(pubs)} publicaciones y {total_cites} citas guardadas en {OUTPUT_PATH}")
+    print(f"OK Google Scholar: {len(pubs)} publicaciones y {summary.get('cited_by_count', 0)} citas guardadas.")
 
 
 if __name__ == "__main__":
