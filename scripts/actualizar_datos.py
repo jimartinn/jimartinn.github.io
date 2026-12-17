@@ -1,8 +1,6 @@
 #!/usr/bin/env python3
 """
 Motor automático conectado a Google Scholar (vía SerpApi Free Plan).
-Obtiene publicaciones, citas reales por documento, citas totales, índice h,
-índice i10 y coautores directamente desde tu perfil de Google Scholar.
 """
 
 import json
