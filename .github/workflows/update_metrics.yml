@@ -23,10 +23,10 @@ jobs:
       - name: Instalar dependencias livianas
         run: pip install requests
 
-      - name: Consultar OpenAlex, ORCID y Scopus
+      - name: Consultar Google Scholar (SerpApi)
         env:
-          ORCID_ID: '0000-0001-9754-1177'
-          SCOPUS_API_KEY: ${{ secrets.SCOPUS_API_KEY }}
+          SCHOLAR_AUTHOR_ID: 'F5uwipkAAAAJ'
+          SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
         run: python scripts/actualizar_datos.py
 
       - name: Guardar cambios si hay datos nuevos
@@ -37,6 +37,6 @@ jobs:
           if git diff --staged --quiet; then
             echo "Sin cambios nuevos en publicaciones."
           else
-            git commit -m "chore: actualización automática de publicaciones y citas"
+            git commit -m "chore: actualización automática desde Google Scholar"
             git push
           fi
