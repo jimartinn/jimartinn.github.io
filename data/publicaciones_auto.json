@@ -1,11 +1,11 @@
 {
   "needs_initial_sync": false,
-  "updated_at": "2026-12-17T03:14:21.013872+00:00",
+  "updated_at": "2026-12-20T06:44:50.248236+00:00",
   "source_label": "Auto-actualizado · Google Scholar",
   "scholar_author_id": "F5uwipkAAAAJ",
   "author_summary": {
     "works_count": 34,
-    "cited_by_count": 287
+    "cited_by_count": 289
   },
   "publications": [
     {
@@ -560,7 +560,7 @@
         "M Trillo-Domínguez",
         "MD Olvera-Lobo"
       ],
-      "citations": 25,
+      "citations": 27,
       "type": "Artículo",
       "indexation": "Google Scholar",
       "quartile": "",
