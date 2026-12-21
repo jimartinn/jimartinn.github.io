@@ -1,6 +1,6 @@
 {
   "contacto": {
-    "email": "jimartinn@uandes.cl",
+    "email": "PON_AQUI_TU_CORREO@uandes.cl",
     "redes_sociales": [
       {
         "nombre": "Instagram",
@@ -14,7 +14,9 @@
   },
   "clasificacion_papers": {
     "forzar_pdec": [],
-    "forzar_otros": ["Creación de material audiovisual"],
+    "forzar_otros": [
+      "Creación de material audiovisual"
+    ],
     "excluir_de_publicaciones": []
   },
   "publicaciones_adicionales": [
@@ -209,3 +211,14 @@
     {
       "nombre": "ACHIPEC",
       "rol": "Asociación Chilena de Periodistas y Profesionales para la Comunicación de la Ciencia"
+    },
+    {
+      "nombre": "Universidad de La Serena",
+      "rol": "Colaboración académica y divulgación regional"
+    },
+    {
+      "nombre": "Red MiVoz · El Día · La Región",
+      "rol": "Alianzas territoriales y prensa regional PDEC"
+    }
+  ]
+}
