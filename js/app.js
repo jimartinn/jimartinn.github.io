@@ -2,6 +2,7 @@
    APP PRINCIPAL — SITIO ACADÉMICO DR. JUAN IGNACIO MARTIN NEIRA
    - Navegación por pestañas sin scroll largo (#inicio, #pdec, #publicaciones, etc.)
    - Publicaciones divididas en 2 bloques: Papers PDEC y Otros Papers
+   - Prioridad de cuartiles e indexación desde data/cuartiles_revistas.json
    - Docencia con sección de Clases y Recursos Abiertos
    - Charlas con visualización embebida de Genially / YouTube
    - Métricas sincronizadas desde data/publicaciones_auto.json (Google Scholar)
@@ -38,38 +39,43 @@ function cleanSelfName(name) {
   return (name || "").replace(/Mart[íi]n/gi, "Martin");
 }
 
-function normalizeTitle(t) {
-  return (t || "")
+function normalizePlain(str) {
+  return (str || "")
     .toLowerCase()
     .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/[^a-z0-9]/g, "");
+    .replace(/[\u0300-\u036f]/g, "");
+}
+
+function normalizeTitle(t) {
+  return normalizePlain(t).replace(/[^a-z0-9]/g, "");
 }
 
 function isPdecPaper(pub, manualOverrides = {}) {
-  function isPdecPaper(pub, manualOverrides = {}) {
   const norm = normalizeTitle(pub.title);
-  const forcePdec = (manualOverrides.forzar_pdec || []).map(normalizeTitle);
-  const forceOtros = (manualOverrides.forzar_otros || []).map(normalizeTitle);
+  const forcePdec = (manualOverrides.forzar_pdec || [])
+    .map(normalizeTitle)
+    .filter(k => k.length >= 4);
+  const forceOtros = (manualOverrides.forzar_otros || [])
+    .map(normalizeTitle)
+    .filter(k => k.length >= 4);
 
-  if (forcePdec.some(k => k && norm.includes(k))) return true;
-  if (forceOtros.some(k => k && norm.includes(k))) return false;
+  if (forcePdec.some(k => norm.includes(k))) return true;
+  if (forceOtros.some(k => norm.includes(k))) return false;
 
-  const text = `${pub.title || ""} ${pub.venue || ""} ${(pub.keywords || []).join(" ")}`.toLowerCase();
-  return /(deport|sport|fútbol|futbol|football|lesion|injur|atlet|olymp|olímpic|olimpic|mundial|world cup|roja|pdec|coquimbo unido|deportes la serena|soccer|seleccion|selección|generación dorada|generacion dorada|hinch|fan|estadio|fifa|tenis|hockey|básquet|basquet|voleibol)/i.test(text);
-}
+  const text = normalizePlain(`${pub.title || ""} ${pub.venue || ""} ${(pub.keywords || []).join(" ")}`);
+  return /(deport|sport|futbol|football|lesion|injur|atlet|olymp|olimpic|mundial|world cup|la roja|pdec|coquimbo unido|deportes la serena|soccer|seleccion chilena|generacion dorada|hinch|estadio|fifa|tenis|hockey|basquet|baloncesto|voleibol|paralimp)/.test(text);
 }
 
 function classifyLines(pub, manualOverrides = {}) {
-  const text = `${pub.title || ""} ${pub.venue || ""} ${(pub.keywords || []).join(" ")}`.toLowerCase();
+  const text = normalizePlain(`${pub.title || ""} ${pub.venue || ""} ${(pub.keywords || []).join(" ")}`);
   const lines = [];
   if (isPdecPaper(pub, manualOverrides)) {
     lines.push("PDEC");
   }
-  if (/(cienc|scien|divulg|salud|health|medic|clim|astronom|explora|chilesaurus|desinform|disinform|covid|vacun|lenguaje claro)/i.test(text)) {
+  if (/(cienc|scien|divulg|salud|health|medic|clim|astronom|explora|chilesaurus|desinform|disinform|covid|vacun|lenguaje claro)/.test(text)) {
     lines.push("Comunicación Científica");
   }
-  if (/(tiktok|instagram|red|social media|digital|streaming|videojueg|game|inteligencia artificial|runway|tv|televisi|plataform|audience|audiencia)/i.test(text)) {
+  if (/(tiktok|instagram|red|social media|digital|streaming|videojueg|game|inteligencia artificial|chatgpt|runway|tv|televisi|plataform|audience|audiencia)/.test(text)) {
     lines.push("Ecosistemas Digitales");
   }
   return lines.length ? lines : ["Comunicación Científica"];
@@ -77,9 +83,10 @@ function classifyLines(pub, manualOverrides = {}) {
 
 function lookupQuartile(venue) {
   if (!venue) return null;
-  const norm = venue.toLowerCase().trim();
+  const norm = normalizePlain(venue).trim();
   for (const [k, v] of Object.entries(state.quartilesMap)) {
-    if (norm.includes(k.toLowerCase()) || k.toLowerCase().includes(norm)) {
+    const kn = normalizePlain(k).trim();
+    if (kn && (norm.includes(kn) || kn.includes(norm))) {
       return v;
     }
   }
@@ -100,16 +107,13 @@ function buildEmbedUrl(rawUrl) {
   if (!rawUrl || !rawUrl.trim()) return null;
   const url = rawUrl.trim();
 
-  // Genially directo (view.genially.com o view.genial.ly)
   if (/genial\.ly|genially\.com/i.test(url)) {
     return url;
   }
-  // YouTube
   const ytMatch = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([A-Za-z0-9_-]{11})/);
   if (ytMatch) {
     return `https://www.youtube.com/embed/${ytMatch[1]}`;
   }
-  // Google Slides / Drive preview
   if (/docs\.google\.com\/presentation/i.test(url)) {
     return url.replace(/\/(edit|view).*$/, "/embed?start=false&loop=false&delayms=5000");
   }
@@ -146,7 +150,6 @@ function switchPage(pageId, pushHash = true) {
     link.classList.toggle("active", link.dataset.pageLink === target);
   });
 
-  // Cerrar menú móvil si estaba abierto
   const nav = document.getElementById("siteNav");
   const toggle = document.getElementById("navToggle");
   if (nav) nav.classList.remove("open");
@@ -158,7 +161,6 @@ function switchPage(pageId, pushHash = true) {
 
   window.scrollTo({ top: 0, behavior: "instant" });
 
-  // Reajustar gráficos Plotly si está visible el observatorio
   if (target === "publicaciones" && state.metrics) {
     const obsPanel = document.getElementById("pubview-observatorio");
     if (obsPanel && obsPanel.classList.contains("active")) {
@@ -189,8 +191,8 @@ function mergePublications(autoPubs, manualPubs, manualOverrides) {
     const item = {
       ...p,
       authors: (p.authors || ["Juan Ignacio Martin Neira"]).map(cleanSelfName),
-      indexation: p.indexation || qInfo?.indexation || p.type || "Google Scholar",
-      quartile: p.quartile || qInfo?.quartile || ""
+      indexation: qInfo?.indexation || p.indexation || p.type || "Google Scholar",
+      quartile: qInfo?.quartile || p.quartile || ""
     };
     item.isPdec = isPdecPaper(item, manualOverrides);
     item.lines = classifyLines(item, manualOverrides);
@@ -205,12 +207,15 @@ function mergePublications(autoPubs, manualPubs, manualOverrides) {
         ...existing,
         ...m,
         authors: (m.authors || existing.authors || ["Juan Ignacio Martin Neira"]).map(cleanSelfName),
-        citations: Math.max(Number(existing.citations || 0), Number(m.citations || 0))
+        citations: Math.max(Number(existing.citations || 0), Number(m.citations || 0)),
+        indexation: m.indexation || existing.indexation,
+        quartile: m.quartile !== undefined && m.quartile !== "" ? m.quartile : existing.quartile
       };
       merged.isPdec = isPdecPaper(merged, manualOverrides);
       merged.lines = (m.lines && m.lines.length) ? m.lines : classifyLines(merged, manualOverrides);
       map.set(key, merged);
     } else {
+      const qInfo = lookupQuartile(m.venue);
       const item = {
         citations: 0,
         authors: ["Juan Ignacio Martin Neira"],
@@ -218,17 +223,20 @@ function mergePublications(autoPubs, manualPubs, manualOverrides) {
         ...m
       };
       item.authors = item.authors.map(cleanSelfName);
+      item.indexation = m.indexation || qInfo?.indexation || m.type || "Publicación";
+      item.quartile = m.quartile || qInfo?.quartile || "";
       item.isPdec = isPdecPaper(item, manualOverrides);
       item.lines = (m.lines && m.lines.length) ? m.lines : classifyLines(item, manualOverrides);
       map.set(key, item);
     }
   });
 
-  // Excluir elementos marcados explícitamente como divulgación/VcM
-  const excludeList = (manualOverrides.excluir_de_publicaciones || []).map(normalizeTitle);
+  const excludeList = (manualOverrides.excluir_de_publicaciones || [])
+    .map(normalizeTitle)
+    .filter(k => k.length >= 4);
 
   return Array.from(map.values())
-    .filter(p => !excludeList.some(ex => ex && normalizeTitle(p.title).includes(ex)))
+    .filter(p => !excludeList.some(ex => normalizeTitle(p.title).includes(ex)))
     .sort((a, b) => (b.year || 0) - (a.year || 0));
 }
 
@@ -372,7 +380,6 @@ function updateKPIs(metrics, authorSummary, sourceLabel, updatedAt) {
 function renderManualSections(data) {
   if (!data) return;
 
-  // Correo y redes sociales adicionales
   const email = data.contacto?.email || "jmartin@uandes.cl";
   const homeEmailPill = document.getElementById("homeEmailPill");
   if (homeEmailPill) {
@@ -384,7 +391,6 @@ function renderManualSections(data) {
   if (bioEmailBtn) bioEmailBtn.href = `mailto:${email}`;
   if (bioEmailText) bioEmailText.textContent = email;
 
-  // Redes sociales extra en el Home (Instagram, X, TikTok, etc. si el usuario las llena)
   const homeSocial = document.getElementById("homeSocialLinks");
   if (homeSocial && Array.isArray(data.contacto?.redes_sociales)) {
     homeSocial.querySelectorAll(".extra-social-pill").forEach(el => el.remove());
@@ -400,7 +406,6 @@ function renderManualSections(data) {
     });
   }
 
-  // Proyectos
   const projBox = document.getElementById("projectsContainer");
   if (projBox && Array.isArray(data.proyectos)) {
     projBox.innerHTML = data.proyectos.map(pr => `
@@ -416,7 +421,6 @@ function renderManualSections(data) {
     `).join("");
   }
 
-  // Docencia — Cursos
   const teachBox = document.getElementById("teachingContainer");
   if (teachBox && Array.isArray(data.docencia)) {
     teachBox.innerHTML = data.docencia.map(d => `
@@ -431,7 +435,6 @@ function renderManualSections(data) {
     `).join("");
   }
 
-  // Docencia — Clases y Recursos Abiertos (con soporte Genially / PDF / Video)
   const classesBox = document.getElementById("classesContainer");
   if (classesBox && Array.isArray(data.clases_destacadas)) {
     classesBox.innerHTML = data.clases_destacadas.map(cl => {
@@ -471,7 +474,6 @@ function renderManualSections(data) {
     }).join("");
   }
 
-  // Redes colaborativas (en Biografía)
   const partBox = document.getElementById("partnersContainer");
   if (partBox && Array.isArray(data.redes_colaborativas)) {
     partBox.innerHTML = data.redes_colaborativas.map(r => `
@@ -595,7 +597,6 @@ function setupInteractions() {
   const y = document.getElementById("currentYear");
   if (y) y.textContent = new Date().getFullYear();
 
-  // Enlaces de navegación entre pestañas (en header, home y cruces internos)
   document.addEventListener("click", e => {
     const link = e.target.closest("[data-page-link]");
     if (!link) return;
@@ -610,7 +611,6 @@ function setupInteractions() {
     }
   });
 
-  // Menú móvil
   const navToggle = document.getElementById("navToggle");
   const siteNav = document.getElementById("siteNav");
   if (navToggle && siteNav) {
@@ -620,7 +620,6 @@ function setupInteractions() {
     });
   }
 
-  // Botón en pestaña PDEC -> abre Publicaciones filtrado en solo Papers PDEC
   const btnGoPdecPapers = document.getElementById("btnGoPdecPapers");
   if (btnGoPdecPapers) {
     btnGoPdecPapers.addEventListener("click", () => {
@@ -628,7 +627,6 @@ function setupInteractions() {
       document.querySelectorAll("#divisionSwitcher .filter-pill").forEach(b => {
         b.classList.toggle("active", b.dataset.division === "pdec");
       });
-      // Asegurar sub-vista Catálogo activa
       document.querySelectorAll("[data-pubview]").forEach(t => {
         const isCat = t.dataset.pubview === "catalogo";
         t.classList.toggle("active", isCat);
@@ -641,7 +639,6 @@ function setupInteractions() {
     });
   }
 
-  // Sub-pestañas en Publicaciones (Catálogo vs Observatorio)
   document.querySelectorAll("[data-pubview]").forEach(tab => {
     tab.addEventListener("click", () => {
       const target = tab.dataset.pubview;
@@ -658,7 +655,6 @@ function setupInteractions() {
     });
   });
 
-  // Selector de divisiones (Ambas / Solo PDEC / Solo Otros)
   document.querySelectorAll("#divisionSwitcher .filter-pill").forEach(btn => {
     btn.addEventListener("click", () => {
       document.querySelectorAll("#divisionSwitcher .filter-pill").forEach(b => b.classList.remove("active"));
@@ -668,7 +664,6 @@ function setupInteractions() {
     });
   });
 
-  // Buscador y orden en Publicaciones
   const searchInput = document.getElementById("pubSearch");
   if (searchInput) {
     searchInput.addEventListener("input", e => {
@@ -685,13 +680,11 @@ function setupInteractions() {
     });
   }
 
-  // Botón recargar métricas
   const reloadBtn = document.getElementById("btnReloadMetrics");
   if (reloadBtn) {
     reloadBtn.addEventListener("click", () => hydrateData(true));
   }
 
-  // Pestañas internas del Observatorio Plotly
   document.querySelectorAll(".viz-tab").forEach(tab => {
     tab.addEventListener("click", () => {
       document.querySelectorAll(".viz-tab").forEach(t => {
@@ -714,7 +707,6 @@ function setupInteractions() {
     });
   }
 
-  // Sub-pestañas en Docencia (Cursos vs Clases abiertas)
   document.querySelectorAll("[data-docview]").forEach(tab => {
     tab.addEventListener("click", () => {
       const target = tab.dataset.docview;
@@ -728,7 +720,6 @@ function setupInteractions() {
     });
   });
 
-  // Pestañas VcM
   document.querySelectorAll(".vcm-tab").forEach(tab => {
     tab.addEventListener("click", () => {
       document.querySelectorAll(".vcm-tab").forEach(t => t.classList.remove("active"));
@@ -737,7 +728,6 @@ function setupInteractions() {
     });
   });
 
-  // Switcher de biografía + copiar
   document.querySelectorAll(".bio-tab").forEach(tab => {
     tab.addEventListener("click", () => {
       document.querySelectorAll(".bio-tab").forEach(t => t.classList.remove("active"));
@@ -770,7 +760,6 @@ function setupInteractions() {
     });
   }
 
-  // Abrir la pestaña indicada por el hash inicial si existe
   const initialHash = window.location.hash.replace("#", "").trim();
   switchPage(VALID_PAGES.has(initialHash) ? initialHash : "inicio", false);
 }
