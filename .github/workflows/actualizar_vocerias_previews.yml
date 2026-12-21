@@ -56,6 +56,7 @@ jobs:
             exit 0
           fi
           git commit -m "Actualiza vistas previas de vocerias"
+          git pull --rebase origin main
           git push
           curl -fsS -X POST \
             -H "Accept: application/vnd.github+json" \
