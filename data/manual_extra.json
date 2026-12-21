@@ -59,13 +59,6 @@
       "periodo": "2026-2027",
       "institucion": "Estudio comparado internacional",
       "descripcion": "Análisis de contenido empírico sobre cómo The Athletic, El País, BBC y Las Últimas Noticias abordan la ciencia del deporte, la medicina, la analítica y la tecnología durante la Copa Mundial."
-    },
-    {
-      "titulo": "PAR Explora Coquimbo, Revista El Explorador y Ciencia Latente",
-      "estado": "Histórico",
-      "periodo": "2014 — 2021",
-      "institucion": "Proyecto PAR Explora Coquimbo · Región de Coquimbo",
-      "descripcion": "Siete años de liderazgo comunicacional en divulgación científica territorial, edición de la revista digital El Explorador (2016–2021) y conducción del programa de entrevistas Ciencia Latente."
     }
   ],
   "docencia": [
@@ -101,16 +94,16 @@
       "titulo": "Introducción al Periodismo Deportivo con enfoque Científico (PDEC)",
       "descripcion": "Sesión sobre cómo incorporar evidencia médica, datos y fuentes expertas en coberturas deportivas más allá del resultado.",
       "formato": "Presentación Genially / PDF",
-      "embed_url": "",
+      "embed_url": "https://view.genially.com/6715a8fc1379b8507017c570",
       "url": ""
     },
     {
       "curso": "Plataformas Interactivas / Redes Sociales",
       "fecha": "2026",
-      "titulo": "Narrativas periodísticas en TikTok y periodismo de soluciones",
-      "descripcion": "Estructura de guion en cuatro tiempos, edición móvil, dicción y adaptación de contenidos rigurosos a video breve.",
+      "titulo": "Del Aula al Muro: Construyendo tu Identidad Digital en LinkedIn",
+      "descripcion": "¿Qué es LinkedIn?. Estrategia de Contenidos y Redacción",
       "formato": "Presentación Genially / PDF",
-      "embed_url": "",
+      "embed_url": "https://view.genially.com/69b2aede48d7313e0a96d905",
       "url": ""
     }
   ],
@@ -147,21 +140,21 @@
         "fecha": "2026",
         "titulo": "Chilesaurus diegosuarezi: divulgación e innovación en la comunicación de hallazgos paleontológicos en Chile",
         "detalle": "Capítulo en el libro conmemorativo de los 50 años de ACHIPEC (ampliación de columna publicada en El Mercurio) sobre el valor cultural de comunicar ciencia hecha en Chile.",
-        "url": ""
+        "url": "https://www.instagram.com/achipec/p/DUbiKNMkU9N/?hl=es"
       },
       {
         "tipo": "Libro Chile Ciencia · ACHIPEC",
         "fecha": "2026",
         "titulo": "Runway AI e inteligencia artificial generativa desde Chile hacia el ecosistema audiovisual global",
         "detalle": "Capítulo de divulgación e innovación en el volumen conmemorativo de los 50 años de ACHIPEC sobre el impacto de la IA generativa.",
-        "url": ""
+        "url": "https://www.instagram.com/achipec/p/DgGPgZBEfHp/?hl=es"
       },
       {
         "tipo": "Informe de Divulgación",
         "fecha": "2025",
         "titulo": "7° Informe CEC UANDES: Periodismo científico frente a la desinformación y la inmediatez",
         "detalle": "Documento del Centro de Estudios de la Comunicación UANDES sobre herramientas periodísticas, verificación y lenguaje claro para fortalecer la confianza pública en la ciencia.",
-        "url": ""
+        "url": "https://www.researchgate.net/publication/391011566_Informe_ECU_7_Periodismo_cientifico_Una_herramienta_necesaria_en_la_sociedad_de_la_desinformacion_e_inmediatez"
       },
       {
         "tipo": "Política Pública CTCI",
@@ -171,7 +164,7 @@
         "url": "https://achipec.org/wp-content/uploads/2026/05/notatecnicacomunicaciondelacienciaenchile.pdf"
       }
     ],
-    "territorio": [
+    "Apariciones en prensa": [
       {
         "tipo": "Alianza de Medios",
         "fecha": "2026",
@@ -209,9 +202,5 @@
       "nombre": "Universidad de La Serena",
       "rol": "Colaboración académica y divulgación regional"
     },
-    {
-      "nombre": "Red MiVoz · El Día · La Región",
-      "rol": "Alianzas territoriales y prensa regional PDEC"
-    }
-  ]
+    ]
 }
