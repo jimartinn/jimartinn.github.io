@@ -107,6 +107,18 @@ function buildEmbedUrl(rawUrl) {
   if (!rawUrl || !rawUrl.trim()) return null;
   const url = rawUrl.trim();
 
+   // Spotify (episodios, podcasts/shows, canciones o playlists)
+  const spMatch = url.match(/open\.spotify\.com\/(?:intl-[a-z-]+\/)?(?:embed\/)?(episode|show|track|playlist)\/([A-Za-z0-9]+)/i);
+  if (spMatch) {
+    const spType = spMatch[1].toLowerCase();
+    const spId = spMatch[2];
+    return {
+      provider: "spotify",
+      url: `https://open.spotify.com/embed/${spType}/${spId}?utm_source=generator`,
+      height: (spType === "show" || spType === "playlist") ? 232 : 152
+    };
+  }
+
   if (/genial\.ly|genially\.com/i.test(url)) {
     return url;
   }
