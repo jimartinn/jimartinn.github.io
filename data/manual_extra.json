@@ -164,7 +164,7 @@
         "url": "https://achipec.org/wp-content/uploads/2026/05/notatecnicacomunicaciondelacienciaenchile.pdf"
       }
     ],
-    "Apariciones en prensa": [
+    "vocerias": [
       {
         "tipo": "Alianza de Medios",
         "fecha": "2026",
@@ -201,6 +201,6 @@
     {
       "nombre": "Universidad de La Serena",
       "rol": "Colaboración académica y divulgación regional"
-    },
-    ]
+    }
+  ]
 }
