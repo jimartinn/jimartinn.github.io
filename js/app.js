@@ -47,16 +47,17 @@ function normalizeTitle(t) {
 }
 
 function isPdecPaper(pub, manualOverrides = {}) {
+  function isPdecPaper(pub, manualOverrides = {}) {
   const norm = normalizeTitle(pub.title);
   const forcePdec = (manualOverrides.forzar_pdec || []).map(normalizeTitle);
   const forceOtros = (manualOverrides.forzar_otros || []).map(normalizeTitle);
 
   if (forcePdec.some(k => k && norm.includes(k))) return true;
   if (forceOtros.some(k => k && norm.includes(k))) return false;
-  if (Array.isArray(pub.lines) && pub.lines.includes("PDEC")) return true;
 
   const text = `${pub.title || ""} ${pub.venue || ""} ${(pub.keywords || []).join(" ")}`.toLowerCase();
-  return /(deport|sport|fútbol|futbol|football|lesion|injur|atlet|olymp|olímpic|olimpic|mundial|world cup|roja|pdec|coquimbo|serena|soccer|seleccion|selección|generación dorada|generacion dorada|hinch|fan|estadio|fifa|tenis|hockey|básquet|basquet|voleibol)/i.test(text);
+  return /(deport|sport|fútbol|futbol|football|lesion|injur|atlet|olymp|olímpic|olimpic|mundial|world cup|roja|pdec|coquimbo unido|deportes la serena|soccer|seleccion|selección|generación dorada|generacion dorada|hinch|fan|estadio|fifa|tenis|hockey|básquet|basquet|voleibol)/i.test(text);
+}
 }
 
 function classifyLines(pub, manualOverrides = {}) {
