@@ -1,0 +1,63 @@
+name: Actualizar Vistas Previas de Vocerias
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "data/vocerias.xlsx"
+      - "scripts/fetch_vocerias_previews.py"
+  workflow_dispatch:
+    inputs:
+      forzar_actualizacion:
+        description: "Volver a descargar todas las portadas aunque ya estén guardadas"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: vocerias-previews
+  cancel-in-progress: false
+
+jobs:
+  fetch-previews:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v7
+
+      - name: Configurar Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - name: Instalar dependencias
+        run: pip install --quiet openpyxl requests beautifulsoup4
+
+      - name: Extraer fotos de portada desde data/vocerias.xlsx
+        env:
+          FORCE_REFRESH: ${{ github.event.inputs.forzar_actualizacion || 'false' }}
+        run: python scripts/fetch_vocerias_previews.py
+
+      - name: Guardar cambios y publicar si hay portadas nuevas
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p assets/prensa/auto
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/vocerias_previews.json assets/prensa/auto
+          if git diff --cached --quiet; then
+            echo "Sin cambios en vistas previas."
+            exit 0
+          fi
+          git commit -m "Actualiza vistas previas de vocerias"
+          git push
+          curl -fsS -X POST \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer ${GITHUB_TOKEN}" \
+            "https://api.github.com/repos/${GITHUB_REPOSITORY}/pages/builds" || true
