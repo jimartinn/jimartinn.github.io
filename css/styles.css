@@ -1766,3 +1766,203 @@ img {
 
   .search-input-wrap input { width: 100%; }
 }
+
+/* ==========================================================================
+   APARICIONES EN PRENSA Y VOCERÍAS (FOTOS + INSTAGRAM / TIKTOK / YOUTUBE)
+   ========================================================================== */
+.vocerias-section {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.voceria-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.voceria-filters .filter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.voceria-medio {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--emerald-600);
+}
+
+.press-media-btn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  margin: 6px 0;
+  border: none;
+  background: transparent;
+  cursor: zoom-in;
+  text-align: left;
+}
+
+.press-media-wrap {
+  position: relative;
+  width: 100%;
+  background: var(--bg-page);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.press-media-wrap img {
+  width: 100%;
+  height: 290px;
+  object-fit: contain;
+  display: block;
+  transition: transform 0.2s ease;
+}
+
+.press-media-btn:hover .press-media-wrap img {
+  transform: scale(1.02);
+}
+
+.press-zoom-badge {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #fff;
+  background: rgba(9, 19, 36, 0.82);
+  padding: 5px 10px;
+  border-radius: 999px;
+}
+
+.spotify-embed-wrap {
+  margin: 6px 0;
+}
+
+.vertical-embed-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 330px;
+  aspect-ratio: 9 / 16;
+  max-height: 580px;
+  margin: 6px auto;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--navy-950);
+  border: 1px solid var(--border-light);
+}
+
+.vertical-embed-wrap iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* --- Parte específica de Instagram --- */
+.instagram-embed-wrap {
+  width: 100%;
+  max-width: 390px;
+  height: 540px;
+  margin: 6px auto;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid var(--border-light);
+}
+
+.instagram-embed-wrap iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+/* ------------------------------------- */
+
+.press-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.press-lightbox.open {
+  display: flex;
+}
+
+.press-lightbox-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(9, 19, 36, 0.88);
+  backdrop-filter: blur(4px);
+}
+
+.press-lightbox-content {
+  position: relative;
+  z-index: 2;
+  max-width: 960px;
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.press-lightbox-content img {
+  max-width: 100%;
+  max-height: 80vh;
+  object-fit: contain;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-lg);
+  background: #fff;
+}
+
+.press-lightbox-caption {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.press-lightbox-close {
+  position: absolute;
+  top: -14px;
+  right: -14px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: none;
+  background: #fff;
+  color: var(--navy-900);
+  font-size: 1.2rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: var(--shadow-md);
+}
+
+@media (max-width: 768px) {
+  .press-media-wrap img {
+    height: 230px;
+  }
+
+  .instagram-embed-wrap {
+    height: 490px;
+  }
+}
