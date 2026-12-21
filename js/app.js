@@ -3,12 +3,14 @@
    - Navegación por pestañas sin scroll largo (#inicio, #pdec, #publicaciones, etc.)
    - Publicaciones divididas en 2 bloques: Papers PDEC y Otros Papers
    - Prioridad de cuartiles e indexación desde data/cuartiles_revistas.json
-   - Docencia con sección de Clases y Recursos Abiertos
-   - Charlas con visualización embebida de Genially, Spotify y YouTube
+   - Docencia con sección de Clases y Recursos Abiertos (Genially, Spotify, PDF)
+   - Charlas y Prensa con visualización embebida de Genially, Spotify, Instagram, TikTok y YouTube
+   - Apariciones en prensa y vocerías (JPG/PNG ampliables + TikTok, Instagram, YouTube)
    - Métricas sincronizadas desde data/publicaciones_auto.json (Google Scholar)
    ========================================================================== */
 
 const SCHOLAR_ID = "F5uwipkAAAAJ";
+const DEFAULT_EMAIL = "jimartinn@uandes.cl";
 const VALID_PAGES = new Set(["inicio", "pdec", "publicaciones", "proyectos", "docencia", "vinculacion", "biografia"]);
 
 const state = {
@@ -23,6 +25,7 @@ const state = {
   manualData: null,
   quartilesMap: {},
   activeVcmTab: "charlas",
+  voceriaFilter: "all", // all | prensa | video
   chartsRendered: false
 };
 
@@ -33,6 +36,22 @@ function showToast(msg) {
   el.classList.add("show");
   clearTimeout(window.__toastTimer);
   window.__toastTimer = setTimeout(() => el.classList.remove("show"), 2800);
+}
+
+function escapeAttr(str) {
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
+
+function safeHref(rawUrl) {
+  const url = String(rawUrl || "").trim();
+  if (!url) return "";
+  if (/^(\/(?!\/)|https?:\/\/|mailto:|assets\/|\.\/)/i.test(url)) return escapeAttr(url);
+  return "";
 }
 
 function cleanSelfName(name) {
@@ -119,18 +138,46 @@ function buildEmbedInfo(rawUrl) {
     };
   }
 
-  // Genially
-  if (/genial\.ly|genially\.com/i.test(url)) {
-    return { provider: "genially", url };
+  // TikTok (URL de escritorio o player/embed con ID numérico)
+  const ttMatch = url.match(/tiktok\.com\/(?:@[^/]+\/(?:video|photo)|embed\/v2|player\/v1)\/(\d+)/i);
+  if (ttMatch) {
+    return {
+      provider: "tiktok",
+      url: `https://www.tiktok.com/player/v1/${ttMatch[1]}`
+    };
   }
 
-  // YouTube
-  const ytMatch = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+  // Instagram (soporta /p/CODE/, /usuario/p/CODE/, /reel/CODE/, /usuario/reel/CODE/, /reels/, /tv/)
+  const igMatch = url.match(/instagram\.com\/(?:[A-Za-z0-9._-]+\/)?(p|reel|reels|tv)\/([A-Za-z0-9_-]+)/i);
+  if (igMatch) {
+    const igKind = igMatch[1].toLowerCase() === "reels" ? "reel" : igMatch[1].toLowerCase();
+    return {
+      provider: "instagram",
+      url: `https://www.instagram.com/${igKind}/${igMatch[2]}/embed/`
+    };
+  }
+
+  // YouTube Shorts (formato vertical 9:16)
+  const ytShortMatch = url.match(/youtube\.com\/shorts\/([A-Za-z0-9_-]{11})/i);
+  if (ytShortMatch) {
+    return {
+      provider: "youtube-shorts",
+      url: `https://www.youtube.com/embed/${ytShortMatch[1]}`
+    };
+  }
+
+  // YouTube estándar (16:9)
+  const ytMatch = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/i);
   if (ytMatch) {
     return {
       provider: "youtube",
       url: `https://www.youtube.com/embed/${ytMatch[1]}`
     };
+  }
+
+  // Genially
+  if (/genial\.ly|genially\.com/i.test(url)) {
+    return { provider: "genially", url };
   }
 
   // Google Slides / Drive
@@ -151,16 +198,98 @@ function buildEmbedInfo(rawUrl) {
   return null;
 }
 
+function detectPlatformLabel(rawUrl, fallback = "Ver enlace original") {
+  const u = String(rawUrl || "").toLowerCase();
+  const cleanPath = u.split("?")[0].split("#")[0];
+  if (u.includes("tiktok.com")) return "Ver en TikTok";
+  if (u.includes("instagram.com")) return "Ver en Instagram";
+  if (u.includes("youtube.com") || u.includes("youtu.be")) return "Ver en YouTube";
+  if (u.includes("spotify.com")) return "Escuchar en Spotify";
+  if (u.includes("genial")) return "Abrir presentación en pantalla completa";
+  if (cleanPath.endsWith(".pdf")) return "Ver PDF";
+  return fallback;
+}
+
 function renderEmbedHtml(embedInfo, title) {
   if (!embedInfo) return "";
+  const safeTitle = escapeAttr(title);
   if (embedInfo.provider === "spotify") {
-    return `<div style="margin:6px 0;">
-      <iframe src="${embedInfo.url}" title="${title}" width="100%" height="${embedInfo.height}" frameBorder="0" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" style="border-radius:12px; display:block;"></iframe>
+    return `<div class="spotify-embed-wrap">
+      <iframe src="${embedInfo.url}" title="${safeTitle}" width="100%" height="${embedInfo.height}" frameBorder="0" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" style="border-radius:12px; display:block;"></iframe>
+    </div>`;
+  }
+  if (embedInfo.provider === "tiktok" || embedInfo.provider === "youtube-shorts") {
+    return `<div class="vertical-embed-wrap">
+      <iframe src="${embedInfo.url}" title="${safeTitle}" loading="lazy" allowfullscreen="true" allow="fullscreen; encrypted-media; picture-in-picture"></iframe>
+    </div>`;
+  }
+  if (embedInfo.provider === "instagram") {
+    return `<div class="instagram-embed-wrap">
+      <iframe src="${embedInfo.url}" title="${safeTitle}" loading="lazy" allowfullscreen="true" scrolling="no"></iframe>
     </div>`;
   }
   return `<div class="embed-frame-wrap">
-    <iframe src="${embedInfo.url}" title="${title}" loading="lazy" allowfullscreen="true" allow="fullscreen"></iframe>
+    <iframe src="${embedInfo.url}" title="${safeTitle}" loading="lazy" allowfullscreen="true" allow="fullscreen"></iframe>
   </div>`;
+}
+
+/* ==========================================================================
+   VISOR DE IMÁGENES (LIGHTBOX) PARA RECORTES DE PRENSA ESCRITA
+   ========================================================================== */
+function ensureLightbox() {
+  let modal = document.getElementById("pressLightbox");
+  if (modal) return modal;
+
+  modal = document.createElement("div");
+  modal.id = "pressLightbox";
+  modal.className = "press-lightbox";
+  modal.setAttribute("role", "dialog");
+  modal.setAttribute("aria-modal", "true");
+  modal.setAttribute("aria-label", "Vista ampliada de aparición en prensa");
+  modal.innerHTML = `
+    <div class="press-lightbox-backdrop" data-close-lightbox="true"></div>
+    <div class="press-lightbox-content">
+      <button type="button" class="press-lightbox-close" data-close-lightbox="true" aria-label="Cerrar imagen">
+        <i class="ph ph-x"></i>
+      </button>
+      <img id="pressLightboxImg" src="" alt="" />
+      <p id="pressLightboxCaption" class="press-lightbox-caption"></p>
+    </div>
+  `;
+  document.body.appendChild(modal);
+
+  modal.addEventListener("click", e => {
+    if (e.target.closest("[data-close-lightbox]")) {
+      closeLightbox();
+    }
+  });
+
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && modal.classList.contains("open")) {
+      closeLightbox();
+    }
+  });
+
+  return modal;
+}
+
+function openLightbox(src, caption) {
+  const modal = ensureLightbox();
+  const img = document.getElementById("pressLightboxImg");
+  const cap = document.getElementById("pressLightboxCaption");
+  if (!img || !cap) return;
+  img.src = src;
+  img.alt = caption || "Aparición en prensa escrita";
+  cap.textContent = caption || "";
+  modal.classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+
+function closeLightbox() {
+  const modal = document.getElementById("pressLightbox");
+  if (!modal) return;
+  modal.classList.remove("open");
+  document.body.style.overflow = "";
 }
 
 async function fetchJsonSafe(path) {
@@ -312,8 +441,9 @@ function renderPubRows(tbodyId, list, emptyMsg) {
     ).join("");
 
     const quartileHtml = p.quartile ? `<br><span class="badge-quartile">${p.quartile}</span>` : "";
-    const linkBtn = p.url
-      ? `<a href="${p.url}" target="_blank" rel="noopener" class="action-btn">Ver <i class="ph ph-arrow-up-right"></i></a>`
+    const href = safeHref(p.url);
+    const linkBtn = href
+      ? `<a href="${href}" target="_blank" rel="noopener" class="action-btn">Ver <i class="ph ph-arrow-up-right"></i></a>`
       : "";
 
     return `
@@ -419,7 +549,7 @@ function updateKPIs(metrics, authorSummary, sourceLabel, updatedAt) {
 function renderManualSections(data) {
   if (!data) return;
 
-  const email = data.contacto?.email || "jmartin@uandes.cl";
+  const email = data.contacto?.email || DEFAULT_EMAIL;
   const homeEmailPill = document.getElementById("homeEmailPill");
   if (homeEmailPill) {
     homeEmailPill.href = `mailto:${email}`;
@@ -434,9 +564,10 @@ function renderManualSections(data) {
   if (homeSocial && Array.isArray(data.contacto?.redes_sociales)) {
     homeSocial.querySelectorAll(".extra-social-pill").forEach(el => el.remove());
     data.contacto.redes_sociales.forEach(rs => {
-      if (!rs.url || !rs.nombre) return;
+      const href = safeHref(rs.url);
+      if (!href || !rs.nombre) return;
       const a = document.createElement("a");
-      a.href = rs.url;
+      a.href = href;
       a.target = "_blank";
       a.rel = "noopener";
       a.className = "profile-pill extra-social-pill";
@@ -477,19 +608,25 @@ function renderManualSections(data) {
   const classesBox = document.getElementById("classesContainer");
   if (classesBox && Array.isArray(data.clases_destacadas)) {
     classesBox.innerHTML = data.clases_destacadas.map(cl => {
-      const embedInfo = buildEmbedInfo(cl.embed_url || cl.spotify_url || cl.url);
+      const rawLink = (cl.embed_url || cl.spotify_url || cl.video_url || cl.url || "").trim();
+      const embedInfo = buildEmbedInfo(rawLink);
       const mediaHtml = embedInfo
         ? renderEmbedHtml(embedInfo, cl.titulo)
         : (!cl.url
           ? `<div class="embed-placeholder">
                <i class="ph ph-presentation-chart"></i>
-               <span>Espacio listo para tu clase: pega el enlace de <strong>Genially</strong>, <strong>Spotify</strong> o <strong>PDF</strong> en <code>clases_destacadas</code> dentro de <code>data/manual_extra.json</code>.</span>
+               <span>Espacio listo para tu clase. Pega el enlace de <strong>Genially</strong>, <strong>Spotify</strong> o <strong>PDF</strong> en <code>clases_destacadas</code> dentro de <code>data/manual_extra.json</code>.</span>
              </div>`
           : "");
 
-      const linkBtn = cl.url
-        ? `<a href="${cl.url}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">
-             <i class="ph ph-arrow-square-out"></i> Abrir material de clase
+      const btnTarget = (cl.url || cl.embed_url || cl.spotify_url || cl.video_url || "").trim();
+      const href = safeHref(btnTarget);
+      const btnLabel = cl.url
+        ? detectPlatformLabel(cl.url, "Abrir material de clase")
+        : detectPlatformLabel(btnTarget, "Abrir presentación en pantalla completa");
+      const linkBtn = href
+        ? `<a href="${href}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">
+             <i class="ph ph-arrow-square-out"></i> ${btnLabel}
            </a>`
         : "";
 
@@ -524,16 +661,152 @@ function renderManualSections(data) {
   renderVcmTab(state.activeVcmTab);
 }
 
+function classifyVoceriaKind(item) {
+  const hasImg = Boolean((item.imagen || "").trim());
+  const rawVideo = String(item.video_url || item.embed_url || item.url || "").toLowerCase();
+  const tipo = normalizePlain(item.tipo || "");
+  if (/tiktok|instagram|youtube|youtu\.be|spotify/.test(rawVideo)) return "video";
+  if (hasImg || /prensa|escrita|diario|revista|reportaje|entrevista impresa/.test(tipo)) return "prensa";
+  return "video";
+}
+
+function renderVoceriasSection(box, items) {
+  box.className = "vocerias-section";
+
+  const prensaCount = items.filter(it => classifyVoceriaKind(it) === "prensa").length;
+  const videoCount = items.filter(it => classifyVoceriaKind(it) === "video").length;
+
+  const filtered = items.filter(it => {
+    if (state.voceriaFilter === "all") return true;
+    return classifyVoceriaKind(it) === state.voceriaFilter;
+  });
+
+  const filterBar = items.length > 0 ? `
+    <div class="voceria-filters" role="group" aria-label="Filtrar apariciones en prensa y vocerías">
+      <button type="button" class="filter-pill ${state.voceriaFilter === "all" ? "active" : ""}" data-vocfilter="all">
+        Todas (${items.length})
+      </button>
+      <button type="button" class="filter-pill ${state.voceriaFilter === "prensa" ? "active" : ""}" data-vocfilter="prensa">
+        <i class="ph ph-newspaper"></i> Prensa escrita (${prensaCount})
+      </button>
+      <button type="button" class="filter-pill ${state.voceriaFilter === "video" ? "active" : ""}" data-vocfilter="video">
+        <i class="ph ph-video-camera"></i> Videos y redes (${videoCount})
+      </button>
+    </div>
+  ` : "";
+
+  const cardsHtml = filtered.length ? filtered.map(item => {
+    const imgPath = (item.imagen || "").trim();
+    const rawLink = (item.video_url || item.embed_url || item.url || "").trim();
+    const embedInfo = rawLink ? buildEmbedInfo(rawLink) : null;
+    const captionText = [item.titulo, item.medio, item.fecha].filter(Boolean).join(" · ");
+
+    let mediaBlock = "";
+    if (imgPath) {
+      const safeImg = escapeAttr(imgPath);
+      const safeCap = escapeAttr(captionText);
+      mediaBlock += `
+        <button type="button" class="press-media-btn" data-lightbox-src="${safeImg}" data-lightbox-caption="${safeCap}" aria-label="Ampliar imagen ${safeCap}">
+          <div class="press-media-wrap">
+            <img src="${safeImg}" alt="${escapeAttr(item.titulo || "Aparición en prensa escrita")}" loading="lazy" data-missing-path="${safeImg}" />
+            <span class="press-zoom-badge"><i class="ph ph-magnifying-glass-plus"></i> Ampliar</span>
+          </div>
+        </button>
+      `;
+    }
+
+    if (embedInfo) {
+      mediaBlock += renderEmbedHtml(embedInfo, item.titulo);
+    } else if (!imgPath && !rawLink) {
+      mediaBlock += `
+        <div class="embed-placeholder">
+          <i class="ph ph-megaphone"></i>
+          <span>Agrega una foto (<code>"imagen": "assets/prensa/nota.jpg"</code>) o un enlace de <strong>TikTok</strong>, <strong>Instagram</strong> o <strong>YouTube</strong> en <code>"video_url"</code> dentro de <code>data/manual_extra.json</code>.</span>
+        </div>
+      `;
+    } else if (!imgPath && rawLink) {
+      mediaBlock += `
+        <div class="embed-placeholder embed-placeholder-link">
+          <i class="ph ph-arrow-square-out"></i>
+          <span>Este enlace no tiene vista previa incrustada directa. Usa el botón de abajo para abrirlo.</span>
+        </div>
+      `;
+    }
+
+    const linkHref = safeHref(rawLink);
+    const linkLabel = detectPlatformLabel(rawLink, "Ver nota original");
+    const medioLine = item.medio ? `<span class="voceria-medio"><i class="ph ph-broadcast"></i> ${escapeAttr(item.medio)}</span>` : "";
+
+    return `
+      <article class="editorial-card voceria-card">
+        <div class="card-meta-row">
+          <span class="status-badge status-press">${escapeAttr(item.tipo || "Vocería")}</span>
+          <span class="card-year">${escapeAttr(item.fecha || "")}</span>
+        </div>
+        <h3>${escapeAttr(item.titulo || "")}</h3>
+        ${medioLine}
+        ${item.detalle ? `<p>${escapeAttr(item.detalle)}</p>` : ""}
+        ${mediaBlock}
+        <div class="card-footer-actions">
+          ${linkHref ? `<a href="${linkHref}" target="_blank" rel="noopener" class="card-footer-link">${linkLabel} <i class="ph ph-arrow-up-right"></i></a>` : ""}
+        </div>
+      </article>
+    `;
+  }).join("") : `
+    <div class="embed-placeholder" style="grid-column: 1 / -1;">
+      <i class="ph ph-megaphone"></i>
+      <span>Aún no hay registros en esta categoría. Edita <code>"vocerias"</code> dentro de <code>data/manual_extra.json</code>.</span>
+    </div>
+  `;
+
+  box.innerHTML = `${filterBar}<div class="embed-cards-grid voceria-grid">${cardsHtml}</div>`;
+
+  box.querySelectorAll("[data-vocfilter]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.voceriaFilter = btn.dataset.vocfilter;
+      renderVoceriasSection(box, items);
+    });
+  });
+
+  box.querySelectorAll(".press-media-wrap img[data-missing-path]").forEach(img => {
+    img.addEventListener("error", () => {
+      const btn = img.closest(".press-media-btn");
+      if (!btn) return;
+      const missingPath = escapeAttr(img.dataset.missingPath || "");
+      const placeholder = document.createElement("div");
+      placeholder.className = "embed-placeholder";
+      placeholder.innerHTML = `<i class="ph ph-image"></i><span>Sube la imagen <code>${missingPath}</code> a tu repositorio en GitHub para mostrarla aquí.</span>`;
+      btn.replaceWith(placeholder);
+    }, { once: true });
+  });
+
+  box.querySelectorAll("[data-lightbox-src]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      openLightbox(btn.dataset.lightboxSrc, btn.dataset.lightboxCaption);
+    });
+  });
+}
+
 function renderVcmTab(tabKey) {
-  state.activeVcmTab = tabKey;
+  const normalizedKey = (tabKey === "territorio" || tabKey === "Apariciones en prensa") ? "vocerias" : tabKey;
+  state.activeVcmTab = normalizedKey;
   const box = document.getElementById("vcmContainer");
-  const items = state.manualData?.vinculacion?.[tabKey] || [];
   if (!box) return;
 
-  if (tabKey === "charlas") {
+  const vinc = state.manualData?.vinculacion || {};
+  const items = normalizedKey === "vocerias"
+    ? (vinc.vocerias || vinc["Apariciones en prensa"] || vinc.territorio || [])
+    : (vinc[normalizedKey] || []);
+
+  if (normalizedKey === "vocerias") {
+    renderVoceriasSection(box, items);
+    return;
+  }
+
+  if (normalizedKey === "charlas") {
     box.className = "embed-cards-grid";
     box.innerHTML = items.map(item => {
-      const rawLink = item.spotify_url || item.genially_url || item.embed_url || item.url;
+      const rawLink = (item.spotify_url || item.genially_url || item.embed_url || item.video_url || item.url || "").trim();
       const embedInfo = buildEmbedInfo(rawLink);
       const embedBlock = embedInfo
         ? renderEmbedHtml(embedInfo, item.titulo)
@@ -542,12 +815,8 @@ function renderVcmTab(tabKey) {
              <span>Pega tu enlace de <strong>Genially</strong>, <strong>Spotify</strong> o <strong>YouTube</strong> en <code>url</code> o <code>genially_url</code> (en <code>data/manual_extra.json</code>) para visualizarlo aquí.</span>
            </div>`;
 
-      let linkLabel = "Abrir presentación en pantalla completa";
-      if (embedInfo?.provider === "spotify") {
-        linkLabel = "Escuchar en Spotify";
-      } else if (embedInfo?.provider === "youtube") {
-        linkLabel = "Ver en YouTube";
-      }
+      const linkLabel = detectPlatformLabel(rawLink, "Abrir enlace original");
+      const linkHref = safeHref(rawLink);
 
       return `
         <article class="editorial-card">
@@ -559,7 +828,7 @@ function renderVcmTab(tabKey) {
           <p>${item.detalle}</p>
           ${embedBlock}
           <div class="card-footer-actions">
-            ${rawLink ? `<a href="${rawLink}" target="_blank" rel="noopener" class="card-footer-link">${linkLabel} <i class="ph ph-arrow-up-right"></i></a>` : ""}
+            ${linkHref ? `<a href="${linkHref}" target="_blank" rel="noopener" class="card-footer-link">${linkLabel} <i class="ph ph-arrow-up-right"></i></a>` : ""}
           </div>
         </article>
       `;
@@ -567,20 +836,31 @@ function renderVcmTab(tabKey) {
     return;
   }
 
+  // Pestaña "prensa": Columnas, Libros Chile Ciencia e Informes
+  // Muestra reproductor/publicación embebida si el enlace es de Instagram, YouTube, TikTok, Spotify o Genially.
   box.className = "vcm-grid";
-  box.innerHTML = items.map(item => `
-    <article class="editorial-card">
-      <div class="card-meta-row">
-        <span class="status-badge status-press">${item.tipo}</span>
-        <span class="card-year">${item.fecha}</span>
-      </div>
-      <h3>${item.titulo}</h3>
-      <p>${item.detalle}</p>
-      <div class="card-footer-actions">
-        ${item.url ? `<a href="${item.url}" target="_blank" rel="noopener" class="card-footer-link">Ver publicación / enlace <i class="ph ph-arrow-up-right"></i></a>` : ""}
-      </div>
-    </article>
-  `).join("");
+  box.innerHTML = items.map(item => {
+    const rawLink = (item.url || item.video_url || item.embed_url || item.genially_url || item.spotify_url || "").trim();
+    const embedInfo = rawLink ? buildEmbedInfo(rawLink) : null;
+    const embedBlock = embedInfo ? renderEmbedHtml(embedInfo, item.titulo) : "";
+    const linkHref = safeHref(rawLink);
+    const linkLabel = detectPlatformLabel(rawLink, "Ver publicación / enlace");
+
+    return `
+      <article class="editorial-card">
+        <div class="card-meta-row">
+          <span class="status-badge status-press">${item.tipo}</span>
+          <span class="card-year">${item.fecha}</span>
+        </div>
+        <h3>${item.titulo}</h3>
+        <p>${item.detalle}</p>
+        ${embedBlock}
+        <div class="card-footer-actions">
+          ${linkHref ? `<a href="${linkHref}" target="_blank" rel="noopener" class="card-footer-link">${linkLabel} <i class="ph ph-arrow-up-right"></i></a>` : ""}
+        </div>
+      </article>
+    `;
+  }).join("");
 }
 
 /* ==========================================================================
@@ -766,6 +1046,7 @@ function setupInteractions() {
     tab.addEventListener("click", () => {
       document.querySelectorAll(".vcm-tab").forEach(t => t.classList.remove("active"));
       tab.classList.add("active");
+      state.voceriaFilter = "all";
       renderVcmTab(tab.dataset.vcm);
     });
   });
@@ -795,7 +1076,7 @@ function setupInteractions() {
   const btnCopyEmail = document.getElementById("btnCopyEmail");
   if (btnCopyEmail) {
     btnCopyEmail.addEventListener("click", () => {
-      const email = state.manualData?.contacto?.email || "jmartin@uandes.cl";
+      const email = state.manualData?.contacto?.email || DEFAULT_EMAIL;
       navigator.clipboard.writeText(email)
         .then(() => showToast(`Correo copiado: ${email}`))
         .catch(() => showToast("No se pudo copiar automáticamente"));
