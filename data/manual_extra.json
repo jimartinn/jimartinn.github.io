@@ -14,7 +14,7 @@
   },
   "clasificacion_papers": {
     "forzar_pdec": [],
-    "forzar_otros": [],
+    "forzar_otros": ["Creación de material audiovisual"],
     "excluir_de_publicaciones": []
   },
   "publicaciones_adicionales": [
