@@ -5,7 +5,7 @@
    - Prioridad de cuartiles e indexación desde data/cuartiles_revistas.json
    - Docencia con sección de Clases y Recursos Abiertos (Genially, Spotify, PDF)
    - Charlas y Prensa con visualización embebida de Genially, Spotify, Instagram, TikTok y YouTube
-   - Apariciones en prensa y vocerías leídas desde data/vocerias.xlsx (o fallback en manual_extra.json)
+   - Apariciones en prensa y vocerías leídas desde data/vocerias.xlsx con vistas previas automáticas (data/vocerias_previews.json)
    - Métricas sincronizadas desde data/publicaciones_auto.json (Google Scholar)
    ========================================================================== */
 
@@ -24,6 +24,7 @@ const state = {
   sortBy: "year_desc",
   manualData: null,
   excelVocerias: null, // array leído desde data/vocerias.xlsx o null si no existe
+  voceriaPreviews: {}, // diccionario leído desde data/vocerias_previews.json
   quartilesMap: {},
   activeVcmTab: "charlas",
   voceriaFilter: "all", // all | prensa | video
@@ -746,6 +747,25 @@ function renderManualSections(data) {
   renderVcmTab(state.activeVcmTab);
 }
 
+function lookupVoceriaPreview(rawUrl) {
+  const map = state.voceriaPreviews || {};
+  const trimmed = String(rawUrl || "").trim();
+  if (!trimmed) return null;
+  if (map[trimmed]) return map[trimmed];
+
+  const noSlash = trimmed.replace(/\/+$/, "");
+  if (map[noSlash]) return map[noSlash];
+  if (map[`${noSlash}/`]) return map[`${noSlash}/`];
+
+  const targetLow = noSlash.toLowerCase();
+  for (const [k, v] of Object.entries(map)) {
+    if (k.trim().replace(/\/+$/, "").toLowerCase() === targetLow) {
+      return v;
+    }
+  }
+  return null;
+}
+
 function getUrlHost(rawUrl) {
   const u = String(rawUrl || "").trim();
   if (!u) return "";
@@ -826,12 +846,33 @@ function renderVoceriasSection(box, items) {
         </div>
       `;
     } else if (!imgPath && rawLink) {
-      mediaBlock += `
-        <div class="embed-placeholder embed-placeholder-link">
-          <i class="ph ph-newspaper"></i>
-          <span>Publicación disponible en el sitio del medio. Usa el botón inferior para leerla completa.</span>
-        </div>
-      `;
+      const preview = lookupVoceriaPreview(rawLink);
+      const primaryPreview = (preview?.image || preview?.remote_image || "").trim();
+      const backupPreview = (preview?.image && preview?.remote_image && preview.remote_image !== preview.image)
+        ? preview.remote_image.trim()
+        : "";
+      const linkHrefForPreview = safeHref(rawLink);
+      if (primaryPreview && linkHrefForPreview) {
+        const safePrimary = escapeAttr(primaryPreview);
+        const safeBackup = escapeAttr(backupPreview);
+        const safeAlt = escapeAttr(preview?.title || item.titulo || "Vista previa de la nota");
+        const safeSite = escapeAttr(preview?.site_name || item.medio || "el medio");
+        mediaBlock += `
+          <a href="${linkHrefForPreview}" target="_blank" rel="noopener" class="press-preview-link" aria-label="Leer nota en ${safeSite}" style="display:block; margin:6px 0; text-decoration:none;">
+            <div class="press-media-wrap" style="border-radius:var(--radius-sm); overflow:hidden;">
+              <img src="${safePrimary}" alt="${safeAlt}" loading="lazy" class="press-preview-img" data-preview-fallback="${safeBackup}" style="width:100%; height:220px; object-fit:cover; display:block;" />
+              <span class="press-zoom-badge"><i class="ph ph-arrow-up-right"></i> ${safeSite}</span>
+            </div>
+          </a>
+        `;
+      } else {
+        mediaBlock += `
+          <div class="embed-placeholder embed-placeholder-link">
+            <i class="ph ph-newspaper"></i>
+            <span>Publicación disponible en el sitio del medio. Usa el botón inferior para leerla completa.</span>
+          </div>
+        `;
+      }
     }
 
     const linkHref = safeHref(rawLink);
@@ -879,6 +920,23 @@ function renderVoceriasSection(box, items) {
       placeholder.innerHTML = `<i class="ph ph-image"></i><span>Sube la imagen <code>${missingPath}</code> a tu repositorio en GitHub para mostrarla aquí.</span>`;
       btn.replaceWith(placeholder);
     }, { once: true });
+  });
+
+  box.querySelectorAll(".press-preview-img").forEach(img => {
+    img.addEventListener("error", () => {
+      const backup = (img.dataset.previewFallback || "").trim();
+      if (backup && !img.dataset.triedFallback) {
+        img.dataset.triedFallback = "1";
+        img.src = backup;
+        return;
+      }
+      const wrapLink = img.closest(".press-preview-link");
+      if (!wrapLink) return;
+      const placeholder = document.createElement("div");
+      placeholder.className = "embed-placeholder embed-placeholder-link";
+      placeholder.innerHTML = `<i class="ph ph-newspaper"></i><span>Publicación disponible en el sitio del medio. Usa el botón inferior para leerla completa.</span>`;
+      wrapLink.replaceWith(placeholder);
+    });
   });
 
   box.querySelectorAll("[data-lightbox-src]").forEach(btn => {
@@ -967,16 +1025,18 @@ function renderVcmTab(tabKey) {
    CARGA DE DATOS
    ========================================================================== */
 async function hydrateData(notify = false) {
-  const [manualData, quartilesData, autoData, excelVocerias] = await Promise.all([
+  const [manualData, quartilesData, autoData, excelVocerias, voceriaPreviews] = await Promise.all([
     fetchJsonSafe("data/manual_extra.json"),
     fetchJsonSafe("data/cuartiles_revistas.json"),
     fetchJsonSafe("data/publicaciones_auto.json"),
-    fetchVoceriasExcelSafe("data/vocerias.xlsx")
+    fetchVoceriasExcelSafe("data/vocerias.xlsx"),
+    fetchJsonSafe("data/vocerias_previews.json")
   ]);
 
   state.manualData = manualData;
   state.quartilesMap = quartilesData || {};
   state.excelVocerias = excelVocerias;
+  state.voceriaPreviews = voceriaPreviews || {};
   renderManualSections(manualData);
 
   const autoPubs = Array.isArray(autoData?.publications) ? autoData.publications : [];
