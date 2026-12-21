@@ -5,7 +5,7 @@
    - Prioridad de cuartiles e indexación desde data/cuartiles_revistas.json
    - Docencia con sección de Clases y Recursos Abiertos (Genially, Spotify, PDF)
    - Charlas y Prensa con visualización embebida de Genially, Spotify, Instagram, TikTok y YouTube
-   - Apariciones en prensa y vocerías (JPG/PNG ampliables + TikTok, Instagram, YouTube)
+   - Apariciones en prensa y vocerías leídas desde data/vocerias.xlsx (o fallback en manual_extra.json)
    - Métricas sincronizadas desde data/publicaciones_auto.json (Google Scholar)
    ========================================================================== */
 
@@ -23,6 +23,7 @@ const state = {
   searchQuery: "",
   sortBy: "year_desc",
   manualData: null,
+  excelVocerias: null, // array leído desde data/vocerias.xlsx o null si no existe
   quartilesMap: {},
   activeVcmTab: "charlas",
   voceriaFilter: "all", // all | prensa | video
@@ -52,6 +53,13 @@ function safeHref(rawUrl) {
   if (!url) return "";
   if (/^(\/(?!\/)|https?:\/\/|mailto:|assets\/|\.\/)/i.test(url)) return escapeAttr(url);
   return "";
+}
+
+function normalizePhotoPath(rawPath) {
+  const p = String(rawPath || "").trim();
+  if (!p) return "";
+  if (/^(https?:\/\/|\/|assets\/|\.\/)/i.test(p)) return p;
+  return `assets/prensa/${p}`;
 }
 
 function cleanSelfName(name) {
@@ -304,6 +312,80 @@ async function fetchJsonSafe(path) {
 }
 
 /* ==========================================================================
+   LECTURA AUTOMÁTICA DE data/vocerias.xlsx (VIA SHEETJS)
+   ========================================================================== */
+function pickRowValue(normRow, candidateKeys) {
+  for (const key of candidateKeys) {
+    const val = normRow[key];
+    if (val !== undefined && val !== null && String(val).trim() !== "") {
+      return String(val).trim();
+    }
+  }
+  return "";
+}
+
+async function fetchVoceriasExcelSafe(path) {
+  if (typeof window.XLSX === "undefined") {
+    return null;
+  }
+  try {
+    const bust = `${path}?t=${Date.now()}`;
+    const res = await fetch(bust, { cache: "no-store" });
+    if (!res.ok) return null;
+    const buffer = await res.arrayBuffer();
+    const workbook = window.XLSX.read(buffer, { type: "array", cellDates: false });
+    const targetName =
+      workbook.SheetNames.find(n => normalizePlain(n).includes("vocer")) ||
+      workbook.SheetNames[0];
+    if (!targetName) return null;
+
+    const sheet = workbook.Sheets[targetName];
+    const rawRows = window.XLSX.utils.sheet_to_json(sheet, { defval: "", raw: false });
+
+    const items = [];
+    rawRows.forEach(row => {
+      const normRow = {};
+      Object.entries(row).forEach(([k, v]) => {
+        const cleanKey = normalizePlain(k).replace(/[^a-z0-9]/g, "");
+        normRow[cleanKey] = v;
+      });
+
+      const tipo = pickRowValue(normRow, ["tipo", "categoria", "formato"]);
+      const medio = pickRowValue(normRow, ["medio", "cuenta", "plataforma", "diario", "canal"]);
+      const fecha = pickRowValue(normRow, ["fecha", "ano", "periodo", "date"]);
+      const titulo = pickRowValue(normRow, ["titulo", "title", "titular", "nombre"]);
+      const detalle = pickRowValue(normRow, ["detalle", "descripcion", "resumen", "nota"]);
+      const rawFoto = pickRowValue(normRow, ["archivofoto", "foto", "imagen", "archivo", "recorte", "img"]);
+      let rawEnlace = pickRowValue(normRow, ["enlacevideoonota", "enlace", "videourl", "url", "link", "video"]);
+      if (rawEnlace && !/^https?:\/\//i.test(rawEnlace) && /^(www\.|tiktok\.com|instagram\.com|youtube\.com|youtu\.be|open\.spotify\.com)/i.test(rawEnlace)) {
+        rawEnlace = `https://${rawEnlace}`;
+      }
+
+      // Ignora filas vacías
+      if (!titulo && !rawFoto && !rawEnlace && !detalle) return;
+
+      const imagen = normalizePhotoPath(rawFoto);
+      const isEmbeddable = rawEnlace && Boolean(buildEmbedInfo(rawEnlace));
+
+      items.push({
+        tipo: tipo || (imagen ? "Prensa escrita" : "Vocería"),
+        medio,
+        fecha,
+        titulo: titulo || medio || "Aparición en prensa",
+        detalle,
+        imagen,
+        video_url: isEmbeddable ? rawEnlace : "",
+        url: rawEnlace
+      });
+    });
+
+    return items;
+  } catch {
+    return null;
+  }
+}
+
+/* ==========================================================================
    NAVEGACIÓN POR PESTAÑAS (SIN SCROLL LARGO)
    ========================================================================== */
 function switchPage(pageId, pushHash = true) {
@@ -547,7 +629,10 @@ function updateKPIs(metrics, authorSummary, sourceLabel, updatedAt) {
    RENDER DE SECCIONES EDITORIALES (PROYECTOS, DOCENCIA, CLASES, CHARLAS, VCM)
    ========================================================================== */
 function renderManualSections(data) {
-  if (!data) return;
+  if (!data) {
+    renderVcmTab(state.activeVcmTab);
+    return;
+  }
 
   const email = data.contacto?.email || DEFAULT_EMAIL;
   const homeEmailPill = document.getElementById("homeEmailPill");
@@ -661,12 +746,28 @@ function renderManualSections(data) {
   renderVcmTab(state.activeVcmTab);
 }
 
+function getUrlHost(rawUrl) {
+  const u = String(rawUrl || "").trim();
+  if (!u) return "";
+  try {
+    return new URL(u).hostname.toLowerCase();
+  } catch {
+    return "";
+  }
+}
+
 function classifyVoceriaKind(item) {
   const hasImg = Boolean((item.imagen || "").trim());
-  const rawVideo = String(item.video_url || item.embed_url || item.url || "").toLowerCase();
+  const rawLink = String(item.video_url || item.embed_url || item.url || "").trim();
+  const host = getUrlHost(rawLink);
   const tipo = normalizePlain(item.tipo || "");
-  if (/tiktok|instagram|youtube|youtu\.be|spotify/.test(rawVideo)) return "video";
-  if (hasImg || /prensa|escrita|diario|revista|reportaje|entrevista impresa/.test(tipo)) return "prensa";
+  const isWrittenType = /prensa|escrita|diario|revista|reportaje|entrevista impresa|columna|opinion|nota de prensa/.test(tipo);
+  const isVideoHost = /(^|\.)(tiktok\.com|youtube\.com|youtu\.be|open\.spotify\.com|spotify\.com)$/.test(host);
+  const isInstagramHost = /(^|\.)instagram\.com$/.test(host);
+
+  if (isVideoHost) return "video";
+  if (hasImg || isWrittenType) return "prensa";
+  if (isInstagramHost) return "video";
   return "video";
 }
 
@@ -696,7 +797,7 @@ function renderVoceriasSection(box, items) {
   ` : "";
 
   const cardsHtml = filtered.length ? filtered.map(item => {
-    const imgPath = (item.imagen || "").trim();
+    const imgPath = normalizePhotoPath(item.imagen || "");
     const rawLink = (item.video_url || item.embed_url || item.url || "").trim();
     const embedInfo = rawLink ? buildEmbedInfo(rawLink) : null;
     const captionText = [item.titulo, item.medio, item.fecha].filter(Boolean).join(" · ");
@@ -721,14 +822,14 @@ function renderVoceriasSection(box, items) {
       mediaBlock += `
         <div class="embed-placeholder">
           <i class="ph ph-megaphone"></i>
-          <span>Agrega una foto (<code>"imagen": "assets/prensa/nota.jpg"</code>) o un enlace de <strong>TikTok</strong>, <strong>Instagram</strong> o <strong>YouTube</strong> en <code>"video_url"</code> dentro de <code>data/manual_extra.json</code>.</span>
+          <span>Agrega una foto en <code>Archivo_Foto</code> o un enlace en <code>Enlace_Video_o_Nota</code> dentro de <code>data/vocerias.xlsx</code>.</span>
         </div>
       `;
     } else if (!imgPath && rawLink) {
       mediaBlock += `
         <div class="embed-placeholder embed-placeholder-link">
-          <i class="ph ph-arrow-square-out"></i>
-          <span>Este enlace no tiene vista previa incrustada directa. Usa el botón de abajo para abrirlo.</span>
+          <i class="ph ph-newspaper"></i>
+          <span>Publicación disponible en el sitio del medio. Usa el botón inferior para leerla completa.</span>
         </div>
       `;
     }
@@ -754,8 +855,8 @@ function renderVoceriasSection(box, items) {
     `;
   }).join("") : `
     <div class="embed-placeholder" style="grid-column: 1 / -1;">
-      <i class="ph ph-megaphone"></i>
-      <span>Aún no hay registros en esta categoría. Edita <code>"vocerias"</code> dentro de <code>data/manual_extra.json</code>.</span>
+      <i class="ph ph-file-xls"></i>
+      <span>Completa filas en tu planilla <code>data/vocerias.xlsx</code> y súbela a GitHub junto con tus fotos en <code>assets/prensa/</code>.</span>
     </div>
   `;
 
@@ -794,8 +895,9 @@ function renderVcmTab(tabKey) {
   if (!box) return;
 
   const vinc = state.manualData?.vinculacion || {};
+  const fallbackVocerias = vinc.vocerias || vinc["Apariciones en prensa"] || vinc.territorio || [];
   const items = normalizedKey === "vocerias"
-    ? (vinc.vocerias || vinc["Apariciones en prensa"] || vinc.territorio || [])
+    ? (state.excelVocerias !== null ? state.excelVocerias : fallbackVocerias)
     : (vinc[normalizedKey] || []);
 
   if (normalizedKey === "vocerias") {
@@ -836,8 +938,6 @@ function renderVcmTab(tabKey) {
     return;
   }
 
-  // Pestaña "prensa": Columnas, Libros Chile Ciencia e Informes
-  // Muestra reproductor/publicación embebida si el enlace es de Instagram, YouTube, TikTok, Spotify o Genially.
   box.className = "vcm-grid";
   box.innerHTML = items.map(item => {
     const rawLink = (item.url || item.video_url || item.embed_url || item.genially_url || item.spotify_url || "").trim();
@@ -867,14 +967,16 @@ function renderVcmTab(tabKey) {
    CARGA DE DATOS
    ========================================================================== */
 async function hydrateData(notify = false) {
-  const [manualData, quartilesData, autoData] = await Promise.all([
+  const [manualData, quartilesData, autoData, excelVocerias] = await Promise.all([
     fetchJsonSafe("data/manual_extra.json"),
     fetchJsonSafe("data/cuartiles_revistas.json"),
-    fetchJsonSafe("data/publicaciones_auto.json")
+    fetchJsonSafe("data/publicaciones_auto.json"),
+    fetchVoceriasExcelSafe("data/vocerias.xlsx")
   ]);
 
   state.manualData = manualData;
   state.quartilesMap = quartilesData || {};
+  state.excelVocerias = excelVocerias;
   renderManualSections(manualData);
 
   const autoPubs = Array.isArray(autoData?.publications) ? autoData.publications : [];
