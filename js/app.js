@@ -4,7 +4,7 @@
    - Publicaciones divididas en 2 bloques: Papers PDEC y Otros Papers
    - Prioridad de cuartiles e indexación desde data/cuartiles_revistas.json
    - Docencia con sección de Clases y Recursos Abiertos
-   - Charlas con visualización embebida de Genially / YouTube
+   - Charlas con visualización embebida de Genially, Spotify y YouTube
    - Métricas sincronizadas desde data/publicaciones_auto.json (Google Scholar)
    ========================================================================== */
 
@@ -103,11 +103,11 @@ function formatAPA(pub) {
   return `${authors} ${year}. ${pub.title}.${venue}${url}`;
 }
 
-function buildEmbedUrl(rawUrl) {
+function buildEmbedInfo(rawUrl) {
   if (!rawUrl || !rawUrl.trim()) return null;
   const url = rawUrl.trim();
 
-   // Spotify (episodios, podcasts/shows, canciones o playlists)
+  // Spotify (episodios, podcasts/shows, canciones o playlists)
   const spMatch = url.match(/open\.spotify\.com\/(?:intl-[a-z-]+\/)?(?:embed\/)?(episode|show|track|playlist)\/([A-Za-z0-9]+)/i);
   if (spMatch) {
     const spType = spMatch[1].toLowerCase();
@@ -119,21 +119,48 @@ function buildEmbedUrl(rawUrl) {
     };
   }
 
+  // Genially
   if (/genial\.ly|genially\.com/i.test(url)) {
-    return url;
+    return { provider: "genially", url };
   }
+
+  // YouTube
   const ytMatch = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([A-Za-z0-9_-]{11})/);
   if (ytMatch) {
-    return `https://www.youtube.com/embed/${ytMatch[1]}`;
+    return {
+      provider: "youtube",
+      url: `https://www.youtube.com/embed/${ytMatch[1]}`
+    };
   }
+
+  // Google Slides / Drive
   if (/docs\.google\.com\/presentation/i.test(url)) {
-    return url.replace(/\/(edit|view).*$/, "/embed?start=false&loop=false&delayms=5000");
+    return {
+      provider: "slides",
+      url: url.replace(/\/(edit|view).*$/, "/embed?start=false&loop=false&delayms=5000")
+    };
   }
   if (/drive\.google\.com\/file\/d\/([^/]+)/i.test(url)) {
     const m = url.match(/drive\.google\.com\/file\/d\/([^/]+)/i);
-    return `https://drive.google.com/file/d/${m[1]}/preview`;
+    return {
+      provider: "drive",
+      url: `https://drive.google.com/file/d/${m[1]}/preview`
+    };
   }
+
   return null;
+}
+
+function renderEmbedHtml(embedInfo, title) {
+  if (!embedInfo) return "";
+  if (embedInfo.provider === "spotify") {
+    return `<div style="margin:6px 0;">
+      <iframe src="${embedInfo.url}" title="${title}" width="100%" height="${embedInfo.height}" frameBorder="0" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" style="border-radius:12px; display:block;"></iframe>
+    </div>`;
+  }
+  return `<div class="embed-frame-wrap">
+    <iframe src="${embedInfo.url}" title="${title}" loading="lazy" allowfullscreen="true" allow="fullscreen"></iframe>
+  </div>`;
 }
 
 async function fetchJsonSafe(path) {
@@ -450,15 +477,13 @@ function renderManualSections(data) {
   const classesBox = document.getElementById("classesContainer");
   if (classesBox && Array.isArray(data.clases_destacadas)) {
     classesBox.innerHTML = data.clases_destacadas.map(cl => {
-      const embedUrl = buildEmbedUrl(cl.embed_url || cl.url);
-      const mediaHtml = embedUrl
-        ? `<div class="embed-frame-wrap">
-             <iframe src="${embedUrl}" title="${cl.titulo}" loading="lazy" allowfullscreen="true" allow="fullscreen"></iframe>
-           </div>`
+      const embedInfo = buildEmbedInfo(cl.embed_url || cl.spotify_url || cl.url);
+      const mediaHtml = embedInfo
+        ? renderEmbedHtml(embedInfo, cl.titulo)
         : (!cl.url
           ? `<div class="embed-placeholder">
                <i class="ph ph-presentation-chart"></i>
-               <span>Espacio listo para tu clase: pega el enlace de <strong>Genially</strong> o <strong>PDF</strong> en <code>clases_destacadas</code> dentro de <code>data/manual_extra.json</code>.</span>
+               <span>Espacio listo para tu clase: pega el enlace de <strong>Genially</strong>, <strong>Spotify</strong> o <strong>PDF</strong> en <code>clases_destacadas</code> dentro de <code>data/manual_extra.json</code>.</span>
              </div>`
           : "");
 
@@ -508,17 +533,22 @@ function renderVcmTab(tabKey) {
   if (tabKey === "charlas") {
     box.className = "embed-cards-grid";
     box.innerHTML = items.map(item => {
-      const embedUrl = buildEmbedUrl(item.genially_url || item.embed_url || item.url);
-      const embedBlock = embedUrl
-        ? `<div class="embed-frame-wrap">
-             <iframe src="${embedUrl}" title="${item.titulo}" loading="lazy" allowfullscreen="true" allow="fullscreen"></iframe>
-           </div>`
+      const rawLink = item.spotify_url || item.genially_url || item.embed_url || item.url;
+      const embedInfo = buildEmbedInfo(rawLink);
+      const embedBlock = embedInfo
+        ? renderEmbedHtml(embedInfo, item.titulo)
         : `<div class="embed-placeholder">
              <i class="ph ph-presentation"></i>
-             <span>Pega tu enlace de <strong>Genially</strong> en <code>genially_url</code> (en <code>data/manual_extra.json</code>) para que la presentación se vea interactiva aquí mismo.</span>
+             <span>Pega tu enlace de <strong>Genially</strong>, <strong>Spotify</strong> o <strong>YouTube</strong> en <code>url</code> o <code>genially_url</code> (en <code>data/manual_extra.json</code>) para visualizarlo aquí.</span>
            </div>`;
 
-      const openUrl = item.genially_url || item.embed_url || item.url;
+      let linkLabel = "Abrir presentación en pantalla completa";
+      if (embedInfo?.provider === "spotify") {
+        linkLabel = "Escuchar en Spotify";
+      } else if (embedInfo?.provider === "youtube") {
+        linkLabel = "Ver en YouTube";
+      }
+
       return `
         <article class="editorial-card">
           <div class="card-meta-row">
@@ -529,7 +559,7 @@ function renderVcmTab(tabKey) {
           <p>${item.detalle}</p>
           ${embedBlock}
           <div class="card-footer-actions">
-            ${openUrl ? `<a href="${openUrl}" target="_blank" rel="noopener" class="card-footer-link">Abrir presentación en pantalla completa <i class="ph ph-arrow-up-right"></i></a>` : ""}
+            ${rawLink ? `<a href="${rawLink}" target="_blank" rel="noopener" class="card-footer-link">${linkLabel} <i class="ph ph-arrow-up-right"></i></a>` : ""}
           </div>
         </article>
       `;
