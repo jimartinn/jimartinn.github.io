@@ -171,11 +171,35 @@
         "url": ""
       },
       {
-        "tipo": "Congreso Nacional INCOM",
+        "tipo": "Ponencia académica",
         "fecha": "Octubre 2026",
         "titulo": "Presentación de ponencia en Congreso INCOM 2026: La lesión en las sombras: Análisis de la falta de fuentes médicas y explicación científica en la prensa deportiva regional chilena",
         "detalle": "Presentación de resultados sobre cobertura de salud y lesiones deportivas en prensa regional de Coquimbo y La Serena.",
         "genially_url": "https://view.genially.com/6b288e7eac6b992113cf87ca",
+        "url": ""
+      },
+      {
+        "tipo": "Ponencia académica",
+        "fecha": "Noviembre 2025",
+        "titulo": "Presentación de ponencia en Congreso INCOM 2025: El deporte como plataforma de divulgación científica: lecciones de los Juegos Panamericanos Santiago 2023",
+        "detalle": "El presente trabajo tiene como propósito analizar cómo la prensa chilena incorporó un enfoque científico en la cobertura de los Juegos Santiago 2023.​",
+        "genially_url": "https://view.genially.com/68e9220924cfc4b8ac9d4298",
+        "url": ""
+      }, 
+       {
+        "tipo": "Ponencia académica",
+        "fecha": "Diciembre 2024",
+        "titulo": "Presentación de ponencia en Congreso ACHIPEC 2024: Periodismo deportivo con enfoque sanitario: Una revisión sistemática de la literatura",
+        "detalle": "El presente trabajo buscó conocer cómo se ha estado investigando sobre la comunicación deportiva y la salud de los deportistas​",
+        "genially_url": "https://view.genially.com/6752eff1bad4c5486936c5c5",
+        "url": ""
+       }, 
+      {
+        "tipo": "Ponencia académica",
+        "fecha": "Septiembre 2024",
+        "titulo": "Presentación de ponencia en Congreso IMMAA 2024: Renewing the thematic agenda: Sports journalism with a scientific approach",
+        "detalle": "The objective of this work is to know how sports journalism with a scientific approach is developing and how it can be an alternative for dissemination in the current media context​",
+        "genially_url": "https://view.genially.com/6708328471f705088eddf8ef",
         "url": ""
       }
     ],
