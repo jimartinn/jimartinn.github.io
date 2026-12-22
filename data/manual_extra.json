@@ -205,12 +205,19 @@
     ],
     "prensa": [
       {
+        "tipo": "Consulta Vincula",
+        "fecha": "2026",
+        "titulo": "Consulta Vincula con académicos para Proyecto de ley Boletín N° 18246-18-Barrera Digital",
+        "detalle": "Convocado como experto para aportar a la discusión del Proyecto de Ley regulación de plataformas digitales para menores de edad en Chile.",
+        "url": "https://share.google/IIlfVPwA5wDin8llZ"
+      },
+      {
         "tipo": "Informe de Divulgación",
         "fecha": "2025",
         "titulo": "7° Informe CEC UANDES: Periodismo científico frente a la desinformación y la inmediatez",
         "detalle": "Documento del Centro de Estudios de la Comunicación UANDES sobre herramientas periodísticas, verificación y lenguaje claro para fortalecer la confianza pública en la ciencia.",
         "url": "https://www.researchgate.net/publication/391011566_Informe_ECU_7_Periodismo_cientifico_Una_herramienta_necesaria_en_la_sociedad_de_la_desinformacion_e_inmediatez"
-      },
+       },
       {
         "tipo": "Política Pública CTCI",
         "fecha": "Octubre 2025",
