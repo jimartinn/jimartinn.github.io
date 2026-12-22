@@ -105,7 +105,25 @@
       "formato": "Presentación Genially / PDF",
       "embed_url": "https://view.genially.com/69b2aede48d7313e0a96d905",
       "url": ""
-    }
+    },
+    {
+      "curso": "Ciencia, tecnología y sociedad (UCN, Facultad Ciencias del Mar)",
+      "fecha": "2020",
+      "titulo": "¿Como escribir una nota periodística científica?",
+      "descripcion": "Enmarcado en el curso Ciencia, Tecnología y Sociedad de la Facultad de Ciencias del Mar de la Universidad Católica del Norte sede Coquimbo, se realiza la clase sobre divulgación científica y cómo redactar una nota periodística con una visión en el área de la ciencia.",
+      "formato": "Presentación YouTube",
+      "embed_url": "",
+      "url": "https://youtu.be/kJlHRx6ycy8?si=5B3g5HOperIDiuRk"
+     },
+    {
+      "curso": "Taller Edición Audiovisual IIE",
+      "fecha": "2020",
+      "titulo": "¿Qué es el Storyline y Storyboard?",
+      "descripcion": "En el siguiente video los usuarios podrán conocer para qué sirven estos elementos y el apoyo en el proceso de producción audiovisual"
+      "formato": "Presentación YouTube",
+      "embed_url": "",
+      "url": "https://youtu.be/XF-Som3ui2g?si=Ia7m9rbgX3_fU4t4"
+     },
   ],
   "vinculacion": {
     "charlas": [
@@ -148,7 +166,14 @@
         "titulo": "Mesa Temática 'Comunicación y Divulgación de la CTCI' — Estrategia Nacional 2026",
         "detalle": "Participación como experto invitado y coautoría de nota técnica diagnóstica para la actualización de la Estrategia Nacional de Ciencia, Tecnología, Conocimiento e Innovación.",
         "url": "https://achipec.org/wp-content/uploads/2026/05/notatecnicacomunicaciondelacienciaenchile.pdf"
-      }
+      },
+      {
+        "tipo": "Manual de comunicación",
+        "fecha": "2019",
+        "titulo": "Comunicando resultados de investigación: Guía de comunicación científica escolar",
+        "detalle": "En esta guía usted encontrará una ayuda. No es una norma, tampoco un dogma. Simplemente es un documento que, mediante la experiencia de los autores en sus respectivas áreas, podría entregarle beneficios a la hora de comunicar la ciencia. Desde que empieza a realizar el proyecto y lo escribe, la presentación de los resultados a la comunidad en una feria o el plasmar dichos datos en una presentación digital.",
+        "url": "https://www.researchgate.net/publication/363699103_Comunicando_resultados_de_investigacion_Guia_de_comunicacion_cientifica_escolar"
+        }
     ],
     "vocerias": []
   },
